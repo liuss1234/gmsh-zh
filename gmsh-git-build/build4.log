@@ -1,0 +1,16 @@
+﻿ninja: Entering directory `C:\Users\25832\Desktop\gmesh2\gmsh-git-build'
+[1/10] Building CXX object CMakeFiles/gmsh.dir/src/fltk/colorbarWindow.cpp.obj
+[2/10] Building CXX object CMakeFiles/gmsh.dir/src/common/Translation.cpp.obj
+[3/10] Building CXX object CMakeFiles/gmsh.dir/src/fltk/clippingWindow.cpp.obj
+[4/10] Building CXX object CMakeFiles/gmsh.dir/src/fltk/statisticsWindow.cpp.obj
+[5/10] Building CXX object CMakeFiles/gmsh.dir/src/fltk/classificationEditor.cpp.obj
+[6/10] Building CXX object CMakeFiles/gmsh.dir/src/fltk/graphicWindow.cpp.obj
+[7/10] Building CXX object CMakeFiles/gmsh.dir/src/fltk/visibilityWindow.cpp.obj
+[8/10] Building CXX object CMakeFiles/gmsh.dir/src/fltk/onelabGroup.cpp.obj
+[9/10] Building CXX object CMakeFiles/gmsh.dir/src/common/Actions.cpp.obj
+[10/10] Linking CXX executable gmsh.exe
+FAILED: [code=1] gmsh.exe 
+C:\Windows\system32\cmd.exe /C "cd . && C:\msys64\ucrt64\bin\g++.exe -fopenmp -O3 -DNDEBUG -mwindows -Wl,--stack,16777216 -Wl,--image-base -Wl,0x10000000 -static -municode -mwindows "C:/Users/25832/Desktop/gmesh2/gmsh-git-source/src/fltk/Win64Icon.res" @CMakeFiles\gmsh.rsp -o gmsh.exe -Wl,--out-implib,libgmsh.dll.a -Wl,--major-image-version,0,--minor-image-version,0 && cd ."
+C:/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/16.2.0/../../../../x86_64-w64-mingw32/bin/ld.exe: cannot open output file gmsh.exe: Permission denied
+collect2.exe: error: ld returned 1 exit status
+ninja: build stopped: subcommand failed.

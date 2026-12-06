@@ -1,0 +1,7 @@
+# 仅上传源码与构建产物
+gmsh-git-Windows64/
+备份/
+gmesh2/
+
+# 临时截图
+*.png

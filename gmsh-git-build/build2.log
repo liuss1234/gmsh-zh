@@ -1,0 +1,74 @@
+﻿ninja: Entering directory `C:\Users\25832\Desktop\gmesh2\gmsh-git-build'
+[0/1] Re-running CMake...
+-- Could not find git hash
+-- Found 64Bit
+-- Found OpenMP
+-- Found Eigen[contrib]
+-- Found Mesh
+-- Found Solver
+-- Found Post
+-- Found Plugins
+-- Found Parser
+-- Could not run C:/msys64/ucrt64/bin/fltk-config: trying FindFLTK
+-- Found Fltk
+-- Found ONELAB
+-- Found Jpeg
+-- Found Zlib
+-- Found Png
+-- Found Mpeg
+-- Found OpenGL
+-- Found MathEx[contrib]
+-- Found tinyobjloader
+-- Found TinyXML2[contrib]
+-- Found Metis[contrib]
+-- Found TetGen/BR
+-- Found Voro++[contrib]
+-- Found OptHom
+-- Found BoundaryLayers
+-- Found DualMesh
+-- Found NonConformalRefinement
+-- Found OctreeSizeField
+-- Found DomHex
+-- Found DiscreteCAD
+-- Found QuadTri
+-- Found Blossom
+-- Found Nii2mesh
+-- Found Netgen
+-- Found Bamg
+-- Found Hxt
+-- Found QuadMeshingTools
+-- Found HierarchicalBasis
+-- Could NOT find HDF5 (missing: HDF5_LIBRARIES HDF5_INCLUDE_DIRS) 
+-- HDF5 not found
+-- Found Gmm[contrib]
+-- Found NoSocklenT
+-- 
+-- Gmsh 5.0.0-git has been configured for Windows64
+-- 
+--  * Build options: 64Bit Bamg Blossom BoundaryLayers DiscreteCAD DomHex DualMesh Eigen[contrib] Fltk Gmm[contrib] HierarchicalBasis Hxt Jpeg MathEx[contrib] Mesh Metis[contrib] Mpeg Netgen Nii2mesh NoSocklenT NonConformalRefinement ONELAB OctreeSizeField OpenGL OpenMP OptHom Parser Plugins Png Post QuadMeshingTools QuadTri Solver TetGen/BR TinyXML2[contrib] Voro++[contrib] Zlib tinyobjloader
+--  * Build type: Release
+--  * C compiler: C:/msys64/ucrt64/bin/gcc.exe
+--  * C++ compiler: C:/msys64/ucrt64/bin/g++.exe
+--  * Install prefix: C:/Program Files (x86)/gmsh
+-- 
+-- Configuring done (11.2s)
+-- Generating done (1.8s)
+-- Build files have been written to: C:/Users/25832/Desktop/gmesh2/gmsh-git-build
+[1/19] Building CXX object CMakeFiles/gmsh.dir/src/common/Translation.cpp.obj
+[2/19] Building CXX object CMakeFiles/gmsh.dir/src/geo/GModelIO_VTK.cpp.obj
+[3/19] Building CXX object CMakeFiles/gmsh.dir/src/common/CommandLine.cpp.obj
+[4/19] Building CXX object CMakeFiles/gmsh.dir/src/common/OS.cpp.obj
+[5/19] Building CXX object CMakeFiles/gmsh.dir/src/geo/GModelIO_NEU.cpp.obj
+[6/19] Building CXX object CMakeFiles/gmsh.dir/src/post/PViewIO_VTU.cpp.obj
+[7/19] Building CXX object CMakeFiles/gmsh.dir/src/geo/GModelIO_VTU.cpp.obj
+[8/19] Building CXX object CMakeFiles/gmsh.dir/src/fltk/colorbarWindow.cpp.obj
+[9/19] Building CXX object CMakeFiles/gmsh.dir/src/common/GmshGlobal.cpp.obj
+[10/19] Building CXX object CMakeFiles/gmsh.dir/src/fltk/statisticsWindow.cpp.obj
+[11/19] Building CXX object CMakeFiles/gmsh.dir/src/fltk/clippingWindow.cpp.obj
+[12/19] Building CXX object CMakeFiles/gmsh.dir/src/common/Actions.cpp.obj
+[13/19] Building CXX object CMakeFiles/gmsh.dir/src/fltk/fileActions.cpp.obj
+[14/19] Building CXX object CMakeFiles/gmsh.dir/src/common/Options.cpp.obj
+[15/19] Building CXX object CMakeFiles/gmsh.dir/src/fltk/classificationEditor.cpp.obj
+[16/19] Building CXX object CMakeFiles/gmsh.dir/src/fltk/graphicWindow.cpp.obj
+[17/19] Building CXX object CMakeFiles/gmsh.dir/src/fltk/visibilityWindow.cpp.obj
+[18/19] Linking CXX executable gmsh.exe

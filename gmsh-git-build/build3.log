@@ -1,0 +1,10 @@
+﻿ninja: Entering directory `C:\Users\25832\Desktop\gmesh2\gmsh-git-build'
+[1/9] Building CXX object CMakeFiles/gmsh.dir/src/fltk/colorbarWindow.cpp.obj
+[2/9] Building CXX object CMakeFiles/gmsh.dir/src/common/Translation.cpp.obj
+[3/9] Building CXX object CMakeFiles/gmsh.dir/src/fltk/clippingWindow.cpp.obj
+[4/9] Building CXX object CMakeFiles/gmsh.dir/src/fltk/statisticsWindow.cpp.obj
+[5/9] Building CXX object CMakeFiles/gmsh.dir/src/fltk/classificationEditor.cpp.obj
+[6/9] Building CXX object CMakeFiles/gmsh.dir/src/fltk/graphicWindow.cpp.obj
+[7/9] Building CXX object CMakeFiles/gmsh.dir/src/fltk/visibilityWindow.cpp.obj
+[8/9] Building CXX object CMakeFiles/gmsh.dir/src/common/Actions.cpp.obj
+[9/9] Linking CXX executable gmsh.exe
