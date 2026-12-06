@@ -74,12 +74,12 @@ double numberOrStringOptionChooser(const std::string &category, int index,
     string = new Fl_Input(WB, WB, width - 2 * WB, BH);
     string->value(vals.c_str());
   }
-  Fl_Button *ok =
-    new Fl_Return_Button(width - nn * BB - nn * WB, 2 * WB + BH, BB, BH, "OK");
+  Fl_Button *ok = new Fl_Return_Button(width - nn * BB - nn * WB, 2 * WB + BH,
+                                      BB, BH, tr("OK"));
   Fl_Button *def = new Fl_Button(width - (nn - 1) * BB - (nn - 1) * WB,
-                                 2 * WB + BH, BB, BH, "Default");
+                                 2 * WB + BH, BB, BH, tr("Default"));
   Fl_Button *cancel =
-    new Fl_Button(width - BB - WB, 2 * WB + BH, BB, BH, "Cancel");
+    new Fl_Button(width - BB - WB, 2 * WB + BH, BB, BH, tr("Cancel"));
   win->end();
   win->show();
   if(number) number->take_focus();
@@ -390,15 +390,19 @@ usageTable(const std::vector<std::pair<std::string, std::string>> &rows,
   for(std::size_t i = 0; i < rows.size(); i++) {
     if(rows[i].first.empty()) continue;
     if(rows[i].second.empty()) { // a title in the list of switches
-      s += "</table><p>" + rows[i].first + "<table width=96%>";
+      s += std::string("</table><p>") + tr(rows[i].first.c_str()) +
+           "<table width=96%>";
       n = 0;
       continue;
     }
-    if(!filter.matches(rows[i].first) && !filter.matches(rows[i].second))
+    if(!filter.matches(rows[i].first) &&
+       !filter.matches(tr(rows[i].first.c_str())) &&
+       !filter.matches(rows[i].second) &&
+       !filter.matches(tr(rows[i].second.c_str())))
       continue;
     s += std::string("<tr") + (n++ % 2 ? "" : " bgcolor=\"" + shade + "\"") +
-         "><td width=30%>" + rows[i].first + "</td><td>" + rows[i].second +
-         "</td></tr>";
+         "><td width=30%>" + tr(rows[i].first.c_str()) + "</td><td>" +
+         tr(rows[i].second.c_str()) + "</td></tr>";
   }
   return s + "</table>";
 }
@@ -475,13 +479,13 @@ helpWindow::helpWindow()
 
     basic = new paletteWindow(width, height,
                               CTX::instance()->nonModalWindows ? true : false,
-                              "Keyboard and Mouse Usage");
+                              tr("Keyboard and Mouse Usage"));
     basic->box(GMSH_WINDOW_BOX);
     basic->color(FL_BACKGROUND2_COLOR);
 
     basicSearch = searchBox(WB, WB, width - 2 * WB, BH, tr("Search usage"),
-                            "Show only the entries matching the regular\n"
-                            "expression, whatever the case",
+                            tr("Show only the entries matching the regular\n"
+                               "expression, whatever the case"),
                             help_usage_cb);
 
     basicView =
@@ -502,7 +506,7 @@ helpWindow::helpWindow()
 
     options = new paletteWindow(width, height,
                                 CTX::instance()->nonModalWindows ? true : false,
-                                "Current Options and Workspace");
+                                tr("Current Options and Workspace"));
     options->box(GMSH_WINDOW_BOX);
 
     int BW = (width - 4 * WB) / 3;
@@ -517,8 +521,8 @@ helpWindow::helpWindow()
 
     search =
       searchBox(3 * WB + 2 * BW, WB, BW, BH, tr("Search options and workspace"),
-                "Show only the options and variables matching the regular\n"
-                "expression, whatever the case",
+                tr("Show only the options and variables matching the regular\n"
+                   "expression, whatever the case"),
                 help_options_cb);
     // (no search->take_focus() here: it shows the window on Linux)
 

@@ -419,7 +419,7 @@ static void options_show_file_cb(Fl_Widget *w, void *data)
     file += CTX::instance()->sessionFileName;
   else
     file += CTX::instance()->optionsFileName;
-  fl_message("File path: %s", file.c_str());
+  fl_message(tr("File path: %s"), file.c_str());
 }
 
 void options_restore_defaults_cb(Fl_Widget *w, void *data)
@@ -925,7 +925,7 @@ static Fl_Widget *stepperEntry(const optionEntry &f, int x, int y, int w,
   minus->callback(step_cb, v);
   Fl_Button *plus = new Fl_Button(x + w - sw, y, sw, BH, "+");
   plus->callback(step_cb, v);
-  Fl_Box *l = new Fl_Box(x + w, y, width / 2, BH, f.label.c_str());
+  Fl_Box *l = new Fl_Box(x + w, y, width / 2, BH, tr(f.label.c_str()));
   l->box(FL_NO_BOX);
   l->align(FL_ALIGN_LEFT | FL_ALIGN_INSIDE);
   g->end();
@@ -937,7 +937,7 @@ static Fl_Widget *stepperEntry(const optionEntry &f, int x, int y, int w,
 static Fl_Widget *entryWidget(const optionEntry &f, int x, int y, int w,
                               int width, const pageBuilders &b)
 {
-  const char *label = f.label.empty() ? nullptr : f.label.c_str();
+  const char *label = f.label.empty() ? nullptr : tr(f.label.c_str());
   const char *option = entryTooltip(f.option);
   auto h = b.hooks.find(f.option);
   Fl_Callback *cb = (h != b.hooks.end()) ? h->second : option_cb;
@@ -991,7 +991,8 @@ static Fl_Group *buildSection(const optionSection &s, int L, int width,
       Fl_Box *line = new Fl_Box(x, y, BW, 2);
       line->box(FL_ENGRAVED_FRAME);
       line->labeltype(FL_NO_LABEL);
-      Fl_Box *title = new Fl_Box(FL_NO_BOX, x, y + 1, IW, BH, f.option.c_str());
+      Fl_Box *title =
+        new Fl_Box(FL_NO_BOX, x, y + 1, IW, BH, tr(f.option.c_str()));
       title->align(FL_ALIGN_INSIDE | FL_ALIGN_LEFT);
       headings()[f.option] = title;
       continue;
@@ -1080,13 +1081,13 @@ optionWindow::optionWindow(int deltaFontSize) : gmpdoption(nullptr)
                           &CTX::instance()->optHeight);
   win->box(GMSH_WINDOW_BOX);
   // the tabs show the category, the view list the views
-  win->label("Options");
+  win->label(tr("Options"));
 
   // the search goes through all the categories, hence above them
   search =
     searchBox(WB, WB, winWidth - 3 * WB - BH, BH, tr("Search options"),
-              "Show only the options whose label, name or choices match the\n"
-              "regular expression, whatever the case",
+              tr("Show only the options whose label, name or choices match the\n"
+                 "regular expression, whatever the case"),
               options_search_cb);
   // by the search: several sections open at once, or one at a time as tabs
   single = new Fl_Button(winWidth - WB - BH, WB, BH, BH);
@@ -1137,7 +1138,7 @@ optionWindow::optionWindow(int deltaFontSize) : gmpdoption(nullptr)
 
   // a button beside the entries of a row, at the right of their label
   auto button = [](int x, int y, const char *label, Fl_Callback *cb) {
-    Fl_Button *p = new Fl_Button(x + 2 * IW - 4 * WB, y, BB, BH, label);
+    Fl_Button *p = new Fl_Button(x + 2 * IW - 4 * WB, y, BB, BH, tr(label));
     p->callback(cb);
     return p;
   };
@@ -1455,7 +1456,7 @@ optionWindow::optionWindow(int deltaFontSize) : gmpdoption(nullptr)
   scroll->end();
 
   redraw = new Fl_Return_Button(winWidth - BB - WB, winHeight - BH - WB, BB, BH,
-                                "Redraw");
+                                tr("Redraw"));
   redraw->callback(redraw_cb);
   redraw->hide();
 
@@ -1574,7 +1575,9 @@ void optionWindow::layout(bool keepPosition)
     shown[c].resize(_sections[c].size());
     for(std::size_t i = 0; i < _sections[c].size(); i++) {
       section &sec = _sections[c][i];
-      bool all = !searching || _filter.matches(sec.name);
+      bool all = !searching ||
+                 _filter.matches(sec.name) ||
+                 _filter.matches(tr(sec.name.c_str()));
       for(block &b : sec.blocks) {
         bool show = active && all;
         if(active && !all)
@@ -1662,7 +1665,7 @@ void optionWindow::layout(bool keepPosition)
       bool open = searching || sec.open;
       std::string label = std::string(open ? "@-22> " : "@-2> ") +
                           (searching ? std::string(names[c]) + " - " : "") +
-                          sec.name;
+                          tr(sec.name.c_str());
       sec.header->copy_label(label.c_str());
       // a line between sections
       sec.header->box(first ? FL_FLAT_BOX : GMSH_SIMPLE_TOP_BOX);

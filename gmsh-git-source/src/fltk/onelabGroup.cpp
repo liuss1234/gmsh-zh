@@ -441,7 +441,7 @@ onelabGroup::onelabGroup(int x, int y, int w, int h, const char *l)
     if(!i) _firstGearOption = item;
   }
 
-  _gear->add("Add new solver...", 0, onelab_add_solver_cb);
+  _gear->add(tr("Add new solver..."), 0, onelab_add_solver_cb);
 
   end();
 
@@ -513,7 +513,7 @@ void onelabGroup::_addMenu(const std::string &path, Fl_Callback *callback,
     std::string label = path;
     std::string::size_type last = path.find_last_of('/');
     if(last != std::string::npos) label = path.substr(last + 1);
-    but->copy_label(label.c_str());
+    but->copy_label(tr(label.c_str()));
     if(help.size()) but->copy_tooltip(help.c_str());
   });
 }
@@ -1107,7 +1107,7 @@ void onelabGroup::_addModuleButtons(const std::string &module)
         // which only the shadow macOS gives menus hides)
         but->menu_box(FL_BORDER_BOX);
         but->color(_tree->color());
-        but->copy_label(b.label.c_str());
+        but->copy_label(tr(b.label.c_str()));
         but->copy_tooltip(b.help.c_str());
         addMenuItems(but, b, -1);
       });
@@ -1134,6 +1134,25 @@ void onelabGroup::_addGmshMenus()
   for(std::size_t i = 0; i < PView::list.size(); i++) _addViewMenu(i);
 
   _tree->sortorder(FL_TREE_SORT_ASCENDING);
+
+  // the branch rows that the tree builds by itself (the modules, Solver,
+  // Post-processing...): a row widget with the translated label, the item
+  // label staying in English (the paths of the tree use it)
+  {
+    Fl_Tree_Item *n0 = _tree->find_item("0Modules");
+    for(Fl_Tree_Item *n = n0; n; n = n->next()) {
+      if(n == n0 || n->widget()) continue;
+      const char *t = tr(n->label());
+      if(t == n->label()) continue;
+      std::string text(t);
+      _addRow(n, [text](int ww, int hh) {
+        Fl_Box *box = new Fl_Box(1, 1, ww, hh);
+        box->box(FL_NO_BOX);
+        box->align(FL_ALIGN_LEFT | FL_ALIGN_INSIDE | FL_ALIGN_CLIP);
+        box->copy_label(text.c_str());
+      });
+    }
+  }
 
   if(_firstBuild) {
     _firstBuild = false;
