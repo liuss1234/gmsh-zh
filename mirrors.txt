@@ -1,0 +1,19 @@
+Server = https://mirrors.aliyun.com/msys2/mingw/$repo/$arch
+===
+Server = https://mirrors.ustc.edu.cn/msys2/mingw/ucrt64
+===dbs===
+总用量 2758
+drwxr-xr-x 1 25832 25832      0 12月  7 01:24 .
+drwxr-xr-x 1 25832 25832      0 12月  7 01:24 ..
+-rw-r--r-- 1 25832 25832 578663  9月 12 16:57 clang64.db
+-rw-r--r-- 1 25832 25832    566  9月 12 16:57 clang64.db.sig
+-rw-r--r-- 1 25832 25832 571611  9月 12 16:58 clangarm64.db
+-rw-r--r-- 1 25832 25832    566  9月 12 16:58 clangarm64.db.sig
+-rw-r--r-- 1 25832 25832  42038  9月 12 16:54 mingw32.db
+-rw-r--r-- 1 25832 25832    566  9月 12 16:54 mingw32.db.sig
+-rw-r--r-- 1 25832 25832 467555  9月 12 16:59 mingw64.db
+-rw-r--r-- 1 25832 25832    566  9月 12 16:59 mingw64.db.sig
+-rw-r--r-- 1 25832 25832 540888 12月  5 05:29 msys.db
+-rw-r--r-- 1 25832 25832    566 12月  5 05:29 msys.db.sig
+-rw-r--r-- 1 25832 25832 596968 12月  5 04:58 ucrt64.db
+-rw-r--r-- 1 25832 25832    566 12月  5 04:58 ucrt64.db.sig

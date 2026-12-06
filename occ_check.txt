@@ -1,0 +1,3 @@
+错误：软件包 'mingw-w64-ucrt-x86_64-opencascade' 未找到
+ls: 无法访问 '/ucrt64/lib/libTKernel*': No such file or directory
+DONE

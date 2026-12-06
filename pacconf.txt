@@ -1,0 +1,13 @@
+[msys]
+Include = /etc/pacman.d/mirrorlist.msys
+
+[mingw64]
+Include = /etc/pacman.d/mirrorlist.mingw64
+
+[ucrt64]
+Include = /etc/pacman.d/mirrorlist.ucrt64
+
+[clang64]
+Include = /etc/pacman.d/mirrorlist.clang64
+=== cur gcc-libs state ===
+mingw-w64-ucrt-x86_64-gcc-libs 16.2.0-3

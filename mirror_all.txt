@@ -1,0 +1,4 @@
+Server = https://mirrors.aliyun.com/msys2/mingw/mingw64/$arch
+Server = https://mirrors.aliyun.com/msys2/mingw/clang64/$arch
+Server = https://mirrors.ustc.edu.cn/msys2/mingw/ucrt64
+Server = https://mirrors.aliyun.com/msys2/msys/$arch

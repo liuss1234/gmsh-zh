@@ -22,9 +22,9 @@ Gmsh 是一款开源的三维有限元网格生成器，内置几何建模、网
 
 ![文件菜单](docs/images/02-file-menu.png)
 
-工具菜单：
+分类编辑器与操作面板（右侧面板文字全部中文化）：
 
-![工具菜单](docs/images/03-tools-menu.png)
+![分类编辑器](docs/images/03-tools-menu.png)
 
 ## 快速开始
 
