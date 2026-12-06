@@ -14,3 +14,7 @@ tr_trace.txt
 gmsh-git-build/ninja*.log
 gmsh-git-build/ninja*.exit
 gmsh-git-source/tutorials/*.msh
+
+# 根目录环境搭建临时文件（日志/镜像配置/测试输出）
+/*.txt
+/*.log
