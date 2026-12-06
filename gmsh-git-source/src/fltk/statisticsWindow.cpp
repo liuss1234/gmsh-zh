@@ -111,7 +111,7 @@ statisticsWindow::statisticsWindow(int deltaFontSize)
 
   win = new paletteWindow(width, height,
                           CTX::instance()->nonModalWindows ? true : false,
-                          "Statistics",
+                          tr("Statistics"),
                           CTX::instance()->statOffset);
   win->box(GMSH_WINDOW_BOX);
   Fl_Tabs *tabs;
@@ -123,9 +123,12 @@ statisticsWindow::statisticsWindow(int deltaFontSize)
                                height - 3 * WB - 2 * BH, tr("Geometry"));
       // the elementary entities, and the physical groups, by dimension
       int cw = IW;
-      new Fl_Box(2 * WB, 2 * WB + 1 * BH, cw, 2 * BH, "Elementary\nentities");
-      new Fl_Box(3 * WB + cw, 2 * WB + 1 * BH, cw, 2 * BH, "Physical\ngroups");
-      const char *rows[4] = {"Points", "Curves", "Surfaces", "Volumes"};
+      new Fl_Box(2 * WB, 2 * WB + 1 * BH, cw, 2 * BH,
+                 tr("Elementary\nentities"));
+      new Fl_Box(3 * WB + cw, 2 * WB + 1 * BH, cw, 2 * BH,
+                 tr("Physical\ngroups"));
+      const char *rows[4] = {tr("Points"), tr("Curves"),
+                             tr("Surfaces"), tr("Volumes")};
       for(int r = 0; r < 4; r++)
         value[num++] = new Fl_Output(2 * WB, 2 * WB + (r + 3) * BH, cw, BH);
       for(int r = 0; r < 4; r++) {
@@ -140,7 +143,7 @@ statisticsWindow::statisticsWindow(int deltaFontSize)
     {
       group[1] = new Fl_Scroll(WB, WB + BH, width - 2 * WB,
                                height - 3 * WB - 2 * BH, tr("Mesh"));
-      const char *rows[12] = {"Nodes",      "Points",      tr("Lines"),
+      const char *rows[12] = {tr("Nodes"),      tr("Points"),      tr("Lines"),
                               tr("Triangles"),  tr("Quadrangles"), tr("Polygons"),
                               tr("Tetrahedra"), tr("Hexahedra"),   tr("Prisms"),
                               tr("Pyramids"),   tr("Trihedra"),    tr("Polyhedra")};
@@ -150,8 +153,8 @@ statisticsWindow::statisticsWindow(int deltaFontSize)
 
       value[num] = new Fl_Output(2 * WB, 2 * WB + 13 * BH, IW, BH,
                                  tr("Time for 1D / 2D / 3D mesh"));
-      value[num]->tooltip("Time spent meshing the curves, the surfaces and "
-                          "the volumes, in seconds");
+      value[num]->tooltip(tr("Time spent meshing the curves, the surfaces and "
+                             "the volumes, in seconds"));
       num++;
 
       value[num] = new Fl_Output(2 * WB, 2 * WB + 14 * BH, IW, BH, "SICN");
@@ -199,16 +202,16 @@ statisticsWindow::statisticsWindow(int deltaFontSize)
       new Fl_Box(2 * WB, 2 * WB + 1 * BH, cw, BH, tr("Data"));
       new Fl_Box(3 * WB + cw, 2 * WB + 1 * BH, cw, BH, tr("Adapted"));
       const char *rows[13] = {
-        tr("Views"),    "Points",     tr("Lines"),     tr("Triangles"), tr("Quadrangles"),
+        tr("Views"),    tr("Points"), tr("Lines"),     tr("Triangles"), tr("Quadrangles"),
         tr("Polygons"), tr("Tetrahedra"), tr("Hexahedra"), tr("Prisms"),    tr("Pyramids"),
         tr("Trihedra"), tr("Polyhedra"),  tr("Strings")};
       for(int r = 0; r < 13; r++)
         value[num++] = new Fl_Output(2 * WB, 2 * WB + (r + 2) * BH, cw, BH);
       for(int r = 0; r < 13; r++) {
         value[num] = new Fl_Output(3 * WB + cw, 2 * WB + (r + 2) * BH, cw, BH);
-        value[num++]->tooltip("The elements of the adaptive views as last "
-                              "refined (they are refined when drawn), with "
-                              "those refined apart where clipping planes cut");
+        value[num++]->tooltip(tr("The elements of the adaptive views as last "
+                                 "refined (they are refined when drawn), with "
+                                 "those refined apart where clipping planes cut"));
         // (apart from the fields, which are greyed out when empty)
         Fl_Box *b = new Fl_Box(3 * WB + 2 * cw, 2 * WB + (r + 2) * BH,
                                right - 3 * WB - 2 * cw, BH, rows[r]);
@@ -464,7 +467,7 @@ void statisticsWindow::compute(bool elementQuality)
   static char mem[256];
   std::size_t m = GetMemoryUsage();
   if(m) {
-    sprintf(mem, "Memory usage: %gMB", m / 1024. / 1024.);
+    sprintf(mem, tr("Memory usage: %gMB"), m / 1024. / 1024.);
     memUsage->label(mem);
   }
 }

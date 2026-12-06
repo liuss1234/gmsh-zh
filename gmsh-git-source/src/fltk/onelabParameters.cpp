@@ -24,6 +24,7 @@
 #include "Context.h"
 #include "GModel.h"
 #include "Options.h"
+#include "Translation.h"
 #include "OS.h"
 #include "StringUtils.h"
 #include "onelabUtils.h"
@@ -438,22 +439,24 @@ Fl_Widget *addParameterWidget(onelab::string &p, int xx, int yy, int ww, int hh,
     menu.push_back(it);
   }
   if(multipleSelection.size()) {
-    Fl_Menu_Item it = {"Select All", 0, multiple_selection_menu_all_cb, but};
+    Fl_Menu_Item it = {tr("Select All"), 0, multiple_selection_menu_all_cb,
+                       but};
     menu.push_back(it);
-    Fl_Menu_Item it2 = {"Select None", 0, multiple_selection_menu_none_cb, but};
+    Fl_Menu_Item it2 = {tr("Select None"), 0, multiple_selection_menu_none_cb,
+                        but};
     menu.push_back(it2);
   }
   if(p.getKind() == "file") {
     if(!p.getReadOnly()) {
-      Fl_Menu_Item it = {"Choose File...", 0,
+      Fl_Menu_Item it = {tr("Choose File..."), 0,
                          onelab_input_choice_file_chooser_cb};
       menu.push_back(it);
     }
-    Fl_Menu_Item it2 = {"Edit Selected File...", 0,
+    Fl_Menu_Item it2 = {tr("Edit Selected File..."), 0,
                         onelab_input_choice_file_edit_cb};
     menu.push_back(it2);
     if(GuessFileFormatFromFileName(p.getValue()) >= 0) {
-      Fl_Menu_Item it3 = {"Merge Selected File...", 0,
+      Fl_Menu_Item it3 = {tr("Merge Selected File..."), 0,
                           onelab_input_choice_file_merge_cb};
       menu.push_back(it3);
     }

@@ -219,7 +219,7 @@ elementaryContextWindow::elementaryContextWindow(int deltaFontSize)
     }
     const scriptShape &shape = scriptShapes()[pane];
     group[pane] = new Fl_Group(WB, WB + BH, width - 2 * WB, tabH - BH,
-                               shape.label.c_str());
+                               tr(shape.label.c_str()));
     for(std::size_t i = 0; i < shape.fields.size(); i++, k++) {
       int x = 2 * WB, row = i + 1;
       if(shape.name == "add_cone" && i >= 6) {
@@ -227,13 +227,13 @@ elementaryContextWindow::elementaryContextWindow(int deltaFontSize)
         row -= 3;
       }
       input[k] = new Fl_Input(x, 2 * WB + row * BH, IW, BH,
-                              shape.fields[i].first.c_str());
+                              tr(shape.fields[i].first.c_str()));
       input[k]->value(shape.fields[i].second.c_str());
       input[k]->align(FL_ALIGN_RIGHT);
       if(pane) input[k]->callback(elementary_value_cb);
     }
     Fl_Button *o =
-      new Fl_Button(width - BB - 2 * WB, tabH - BH, BB, BH, "Add");
+      new Fl_Button(width - BB - 2 * WB, tabH - BH, BB, BH, tr("Add"));
     o->callback(elementary_add_cb, (void *)(intptr_t)pane);
     group[pane]->end();
   }
@@ -257,18 +257,18 @@ elementaryContextWindow::elementaryContextWindow(int deltaFontSize)
     }
     int cw = 1.2 * BH, zw = 3 * BH, bx = width - WB - 2 * cw - 2 * WB - zw;
     butt[0] = new Fl_Check_Button(bx, height - WB - BH, cw, BH, "X");
-    butt[0]->tooltip("Keep the x coordinate as it is when clicking: toggle "
-                     "(x), or keep all but it (Shift+x); a coordinate typed "
-                     "is kept");
+    butt[0]->tooltip(tr("Keep the x coordinate as it is when clicking: toggle "
+                        "(x), or keep all but it (Shift+x); a coordinate typed "
+                        "is kept"));
     butt[1] = new Fl_Check_Button(bx + cw + WB, height - WB - BH, cw, BH, "Y");
-    butt[1]->tooltip("Keep the y coordinate as it is when clicking: toggle "
-                     "(y), or keep all but it (Shift+y); a coordinate typed "
-                     "is kept");
+    butt[1]->tooltip(tr("Keep the y coordinate as it is when clicking: toggle "
+                        "(y), or keep all but it (Shift+y); a coordinate typed "
+                        "is kept"));
     butt[2] = new Fl_Check_Button(bx + 2 * (cw + WB), height - WB - BH, zw, BH,
                                   tr("Z lock"));
-    butt[2]->tooltip("Keep the z coordinate as it is when clicking: toggle "
-                     "(z), or keep all but it (Shift+z); a coordinate typed "
-                     "is kept");
+    butt[2]->tooltip(tr("Keep the z coordinate as it is when clicking: toggle "
+                        "(z), or keep all but it (Shift+z); a coordinate typed "
+                        "is kept"));
     for(int i = 0; i < 3; i++) butt[i]->callback(elementary_lock_cb);
   }
   {
@@ -413,20 +413,20 @@ physicalContextWindow::physicalContextWindow(int deltaFontSize)
     // 0: Add
     {
       group[0] =
-        new Fl_Group(WB, WB + BH, width - 2 * WB, 3 * BH + 3 * WB, "Add");
+        new Fl_Group(WB, WB + BH, width - 2 * WB, 3 * BH + 3 * WB, tr("Add"));
 
       box[0] = new Fl_Box(2 * WB, 2 * WB + 1 * BH, width - 4 * WB, BH);
       box[0]->align(FL_ALIGN_LEFT | FL_ALIGN_INSIDE);
 
       input[0] = new Fl_Input_Choice(2 * WB, 2 * WB + 2 * BH,
-                                     (int)(0.6 * width), BH, "Name");
+                                     (int)(0.6 * width), BH, tr("Name"));
       input[0]->value("");
       input[0]->align(FL_ALIGN_RIGHT);
       input[0]->callback(physical_add_cb, (void *)"Name");
       input[0]->when(FL_WHEN_CHANGED);
 
       value[0] = new Fl_Value_Input(2 * WB, 2 * WB + 3 * BH, (int)(0.6 * width),
-                                    BH, "Tag");
+                                    BH, tr("Tag"));
       value[0]->value(0);
       value[0]->deactivate();
       value[0]->align(FL_ALIGN_RIGHT);
@@ -434,7 +434,7 @@ physicalContextWindow::physicalContextWindow(int deltaFontSize)
       value[0]->when(FL_WHEN_CHANGED);
 
       butt[0] = new Fl_Check_Button(width - width / 4, 2 * WB + 3 * BH,
-                                    width / 4 - 2 * WB, BH, "Automatic");
+                                    width / 4 - 2 * WB, BH, tr("Automatic"));
       butt[0]->value(1);
       butt[0]->callback(physical_add_cb);
 
@@ -443,7 +443,7 @@ physicalContextWindow::physicalContextWindow(int deltaFontSize)
     // 1: Remove
     {
       group[1] =
-        new Fl_Group(WB, WB + BH, width - 2 * WB, 3 * BH + 3 * WB, "Remove");
+        new Fl_Group(WB, WB + BH, width - 2 * WB, 3 * BH + 3 * WB, tr("Remove"));
 
       box[1] = new Fl_Box(2 * WB, 2 * WB + 1 * BH, width - 4 * WB, BH);
       box[1]->align(FL_ALIGN_LEFT | FL_ALIGN_INSIDE);
@@ -483,12 +483,15 @@ void physicalContextWindow::show(const std::string &what, bool remove)
     Msg::Error("Unknown physical context '%s'", type.c_str());
     return;
   }
-  win->copy_label(std::string("Physical " + type + " Context").c_str());
-  std::string s(" and select " + type + "(s) to ");
-  std::transform(s.begin(), s.end(), s.begin(), ::tolower);
+  std::string title = std::string("Physical ") + type + " Context";
+  win->copy_label(tr(title.c_str()));
+  std::string s = std::string(tr(" and select ")) + tr(type.c_str()) +
+                  tr("(s) to ");
   box[0]->copy_label(
-    std::string(tr("Create or choose group,") + s + "add").c_str());
-  box[1]->copy_label(std::string(tr("Choose group") + s + "remove").c_str());
+    std::string(std::string(tr("Create or choose group,")) + s + tr("add"))
+      .c_str());
+  box[1]->copy_label(
+    std::string(std::string(tr("Choose group")) + s + tr("remove")).c_str());
 
   // get all physical group tags and names (this is relatively expensive - so we
   // shouldn't do it in the callbacks)
@@ -630,7 +633,7 @@ transformContextWindow::transformContextWindow(int deltaFontSize)
     // 0: Translate
     {
       group[0] = new Fl_Group(WB, WB + BH, width - 2 * WB,
-                              height - 3 * WB - 2 * BH, "Translate");
+                              height - 3 * WB - 2 * BH, tr("Translate"));
       input[0] = new Fl_Input(2 * WB, 2 * WB + 1 * BH, IW, BH, tr("Translation X"));
       input[1] = new Fl_Input(2 * WB, 2 * WB + 2 * BH, IW, BH, tr("Translation Y"));
       input[2] = new Fl_Input(2 * WB, 2 * WB + 3 * BH, IW, BH, tr("Translation Z"));
@@ -643,13 +646,13 @@ transformContextWindow::transformContextWindow(int deltaFontSize)
       input[21]->align(FL_ALIGN_RIGHT);
       // on a row of its own, as the label of the layers takes half the width
       butt[8] = new Fl_Check_Button(2 * WB, 2 * WB + 7 * BH, width - 4 * WB, BH,
-                                    "Recombine");
+                                    tr("Recombine"));
       group[0]->end();
     }
     // 1: Rotate
     {
       group[1] = new Fl_Group(WB, WB + BH, width - 2 * WB, height - 2 * WB - BH,
-                              "Rotate");
+                              tr("Rotate"));
       // the axis point and direction, each as one row of three fields
       static const char *tips[6] = {tr("Axis point X"),      tr("Axis point Y"),
                                     tr("Axis point Z"),      tr("Axis direction DX"),
@@ -663,7 +666,7 @@ transformContextWindow::transformContextWindow(int deltaFontSize)
           (col < 2) ? nullptr : (row ? tr("Axis direction") : tr("Axis point")));
         input[3 + i]->tooltip(tips[i]);
       }
-      input[9] = new Fl_Input(2 * WB, 2 * WB + 3 * BH, IW, BH, "Angle");
+      input[9] = new Fl_Input(2 * WB, 2 * WB + 3 * BH, IW, BH, tr("Angle"));
       for(int i = 3; i < 10; i++) { input[i]->align(FL_ALIGN_RIGHT); }
       butt[1] = new Fl_Check_Button(2 * WB, 2 * WB + 4 * BH, width - 4 * WB, BH,
                                     tr("Apply rotation on copy"));
@@ -673,13 +676,13 @@ transformContextWindow::transformContextWindow(int deltaFontSize)
       input[22]->align(FL_ALIGN_RIGHT);
       // on a row of its own, as the label of the layers takes half the width
       butt[10] = new Fl_Check_Button(2 * WB, 2 * WB + 7 * BH, width - 4 * WB,
-                                     BH, "Recombine");
+                                     BH, tr("Recombine"));
       group[1]->end();
     }
     // 2: Scale
     {
       group[2] = new Fl_Group(WB, WB + BH, width - 2 * WB, height - 2 * WB - BH,
-                              "Scale");
+                              tr("Scale"));
       input[10] = new Fl_Input(2 * WB, 2 * WB + 1 * BH, IW, BH, tr("Center X"));
       input[11] = new Fl_Input(2 * WB, 2 * WB + 2 * BH, IW, BH, tr("Center Y"));
       input[12] = new Fl_Input(2 * WB, 2 * WB + 3 * BH, IW, BH, tr("Center Z"));
@@ -694,7 +697,7 @@ transformContextWindow::transformContextWindow(int deltaFontSize)
     // 3: Symmetry
     {
       group[3] = new Fl_Group(WB, WB + BH, width - 2 * WB, height - 2 * WB - BH,
-                              "Symmetry");
+                              tr("Symmetry"));
       input[16] = new Fl_Input(2 * WB, 2 * WB + 1 * BH, IW, BH, tr("Symmetry plane coefficient A"));
       input[17] = new Fl_Input(2 * WB, 2 * WB + 2 * BH, IW, BH, tr("Symmetry plane coefficient B"));
       input[18] = new Fl_Input(2 * WB, 2 * WB + 3 * BH, IW, BH, tr("Symmetry plane coefficient C"));
@@ -710,7 +713,7 @@ transformContextWindow::transformContextWindow(int deltaFontSize)
     // 4: Boolean
     {
       group[4] = new Fl_Group(WB, WB + BH, width - 2 * WB, height - 2 * WB - BH,
-                              "Boolean");
+                              tr("Boolean"));
       butt[4] = new Fl_Check_Button(2 * WB, 2 * WB + 1 * BH, width - 4 * WB, BH,
                                     tr("Delete object"));
       butt[5] = new Fl_Check_Button(2 * WB, 2 * WB + 2 * BH, width - 4 * WB, BH,
@@ -720,17 +723,17 @@ transformContextWindow::transformContextWindow(int deltaFontSize)
     // 5: Fillet
     {
       group[5] = new Fl_Group(WB, WB + BH, width - 2 * WB, height - 2 * WB - BH,
-                              "Fillet");
-      input[20] = new Fl_Input(2 * WB, 2 * WB + 1 * BH, IW, BH, "Radius");
+                              tr("Fillet"));
+      input[20] = new Fl_Input(2 * WB, 2 * WB + 1 * BH, IW, BH, tr("Radius"));
       input[20]->align(FL_ALIGN_RIGHT);
       group[5]->end();
     }
     // 6: Delete
     {
       group[6] = new Fl_Group(WB, WB + BH, width - 2 * WB, height - 2 * WB - BH,
-                              "Delete");
+                              tr("Delete"));
       butt[6] = new Fl_Check_Button(2 * WB, 2 * WB + 1 * BH, width - 4 * WB, BH,
-                                    "Recursive");
+                                    tr("Recursive"));
       group[6]->end();
     }
     o->end();
@@ -807,7 +810,7 @@ meshContextWindow::meshContextWindow(int deltaFontSize)
     {
       group[0] = new Fl_Group(WB, WB + BH, width - 2 * WB, height - 2 * WB - BH,
                               tr("Element size"));
-      input[0] = new Fl_Input(2 * WB, 2 * WB + 1 * BH, IW, BH, "Value");
+      input[0] = new Fl_Input(2 * WB, 2 * WB + 1 * BH, IW, BH, tr("Value"));
       input[0]->align(FL_ALIGN_RIGHT);
       group[0]->end();
     }
@@ -817,9 +820,9 @@ meshContextWindow::meshContextWindow(int deltaFontSize)
                               tr("Transfinite curve"));
       input[1] =
         new Fl_Input(2 * WB, 2 * WB + 1 * BH, IW, BH, tr("Number of points"));
-      input[2] = new Fl_Input(2 * WB, 2 * WB + 3 * BH, IW, BH, "Parameter");
+      input[2] = new Fl_Input(2 * WB, 2 * WB + 3 * BH, IW, BH, tr("Parameter"));
       for(int i = 1; i < 3; i++) { input[i]->align(FL_ALIGN_RIGHT); }
-      choice[0] = new Fl_Choice(2 * WB, 2 * WB + 2 * BH, IW, BH, "Type");
+      choice[0] = new Fl_Choice(2 * WB, 2 * WB + 2 * BH, IW, BH, tr("Type"));
       choice[0]->align(FL_ALIGN_RIGHT);
       group[1]->end();
     }

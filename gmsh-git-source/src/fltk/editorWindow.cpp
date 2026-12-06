@@ -181,10 +181,10 @@ public:
     bar->box(GMSH_SIMPLE_TOP_BOX);
     Fl_Box *space = new Fl_Box(wb, wb, std::max(1, sx - WB - wb), bh);
     static std::string findHelp =
-      withKey("Find the text: the first one as it is typed, the next one on "
-              "Enter",
+      withKey(tr("Find the text: the first one as it is typed, the next one on "
+                 "Enter"),
               'F');
-    _find = searchBox(sx, wb, sw, bh, "Find", findHelp.c_str(), _find_cb);
+    _find = searchBox(sx, wb, sw, bh, tr("Find"), findHelp.c_str(), _find_cb);
     _find->user_data(this);
     _find->textsize(FL_NORMAL_SIZE - 1);
     _line = new hintInput(lx, wb, lw, bh, nullptr, tr("Go to line"));
@@ -217,7 +217,7 @@ public:
     Fl_Group *buttons = new Fl_Group(0, height - bottom, width, bottom);
     buttons->box(GMSH_SIMPLE_TOP_BOX);
     Fl_Box *rest = new Fl_Box(WB, by, std::max(1, bx - 2 * WB), BH);
-    Fl_Button *save = new Fl_Button(bx, by, BB, BH, "Save");
+    Fl_Button *save = new Fl_Button(bx, by, BB, BH, tr("Save"));
     save->shortcut(FL_COMMAND | 's');
     save->copy_tooltip(withKey(tr("Save the file"), 'S').c_str());
     save->callback(_save_cb, this);

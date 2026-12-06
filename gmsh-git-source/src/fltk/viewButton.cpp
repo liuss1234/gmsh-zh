@@ -14,6 +14,7 @@
 #include "PViewData.h"
 #include "PViewOptions.h"
 #include "Options.h"
+#include "Translation.h"
 #include "OS.h"
 #include "onelabGroup.h"
 #include "fltkActions.h"
@@ -64,8 +65,9 @@ test:
 #endif
     if(confirmOverwrite) {
       if(!StatFile(name))
-        if(!fl_choice("File '%s' already exists.\n\nDo you want to replace it?",
-                      "Cancel", "Replace", nullptr, name.c_str()))
+        if(!fl_choice(
+             tr("File '%s' already exists.\n\nDo you want to replace it?"),
+             tr("Cancel"), tr("Replace"), nullptr, name.c_str()))
           goto test;
     }
     // (in the order of the formats above)
@@ -98,7 +100,7 @@ viewButton::viewButton(int x, int y, int w, int h, int num, Fl_Color col)
 
   _butt = new Fl_Button(x + w - popw, y, popw, h, "@>");
   _butt->align(FL_ALIGN_RIGHT | FL_ALIGN_INSIDE | FL_ALIGN_CLIP);
-  _butt->tooltip("Show view menu");
+  _butt->tooltip(tr("Show view menu"));
   _butt->box(FL_FLAT_BOX);
   _butt->color(col);
   _butt->selection_color(col);

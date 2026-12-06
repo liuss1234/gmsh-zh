@@ -190,7 +190,7 @@ static void select_elements_cb(Fl_Widget *w, void *data)
       tr("Classify elements"), ENT_ALL, true,
       [](sceneView *) {
         return std::string(
-          "Select elements\n[Press 'e' to end selection or Escape to abort]");
+          tr("Select elements\n[Press 'e' to end selection or Escape to abort]"));
       },
       [e, ended](char ib, sceneView *, const scenePicks &p) {
         // the model changed meanwhile: what was picked is gone
@@ -314,7 +314,7 @@ static void delete_edge_cb(Fl_Widget *w, void *data)
       tr("Delete edges"), ENT_ALL, true,
       [](sceneView *) {
         return std::string(
-          "Select elements\n[Press 'e' to end selection or Escape to abort]");
+          tr("Select elements\n[Press 'e' to end selection or Escape to abort]"));
       },
       [e, ele, gone, ended](char ib, sceneView *, const scenePicks &p) {
         // a reclassification may also have taken the curve meanwhile
@@ -423,14 +423,14 @@ classificationEditor::classificationEditor(int deltaFontSize)
 
   win = new paletteWindow(
     width, height, CTX::instance()->nonModalWindows ? true : false,
-    "Reclassify surfaces", CTX::instance()->reclassifyOffset);
+    tr("Reclassify surfaces"), CTX::instance()->reclassifyOffset);
   win->box(GMSH_WINDOW_BOX);
 
   int x = WB, y = WB;
   {
     Fl_Box *b =
       new Fl_Box(x, y, width - 2 * WB, BH,
-                 "1. Select mesh elements on which to perform edge detection");
+                 tr("1. Select mesh elements on which to perform edge detection"));
     b->align(FL_ALIGN_LEFT | FL_ALIGN_INSIDE);
 
     x += WB;
@@ -440,7 +440,7 @@ classificationEditor::classificationEditor(int deltaFontSize)
     buttons[CLASS_BUTTON_SELECT_ELEMENTS]->callback(select_elements_cb, this);
 
     buttons[CLASS_BUTTON_SELECT_ALL_ELEMENTS] =
-      new Fl_Button(x + BBB + WB, y, (int)(0.5 * BBB) - WB, BH, "All");
+      new Fl_Button(x + BBB + WB, y, (int)(0.5 * BBB) - WB, BH, tr("All"));
     buttons[CLASS_BUTTON_SELECT_ALL_ELEMENTS]->callback(select_elements_cb,
                                                         this);
 
@@ -460,7 +460,7 @@ classificationEditor::classificationEditor(int deltaFontSize)
   {
     y += BH;
     Fl_Box *b =
-      new Fl_Box(x, y, width - 2 * WB, BH, "2. Fine-tune edge selection");
+      new Fl_Box(x, y, width - 2 * WB, BH, tr("2. Fine-tune edge selection"));
     b->align(FL_ALIGN_LEFT | FL_ALIGN_INSIDE);
 
     x += WB;
@@ -507,7 +507,7 @@ classificationEditor::classificationEditor(int deltaFontSize)
   {
     y += BH;
     Fl_Box *b = new Fl_Box(x, y, width - 2 * WB, BH,
-                           "3. Reclassify surfaces using selected edges");
+                           tr("3. Reclassify surfaces using selected edges"));
     b->align(FL_ALIGN_LEFT | FL_ALIGN_INSIDE);
 
     x += WB;

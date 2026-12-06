@@ -8,6 +8,7 @@
 #include "sceneView.h"
 #include "selectionDriver.h"
 #include "drawContext.h"
+#include "Translation.h"
 #include "GModel.h"
 #include "GVertex.h"
 #include "GEdge.h"
@@ -230,8 +231,7 @@ sceneTool *newRotationCenterTool()
   return new functionTool(
     "Rotation center", ENT_ALL, false,
     [](sceneView *) {
-      return std::string("Select point on geometry, mesh or "
-                         "post-processing view\n[Press Escape to abort]");
+      return std::string(tr("Select point on geometry, mesh or post-processing view\n[Press Escape to abort]"));
     },
     [](char ib, sceneView *s, const scenePicks &p) {
       // ('e' ends it as 'q' does, nothing set)

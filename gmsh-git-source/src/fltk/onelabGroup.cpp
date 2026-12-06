@@ -4,6 +4,7 @@
 // Please report all issues on https://gitlab.onelab.info/gmsh/gmsh/issues.
 
 #include <sstream>
+#include <FL/fl_draw.H>
 #include <FL/Fl.H>
 #include "GmshConfig.h"
 #include <cstdint>
@@ -324,6 +325,22 @@ private:
       }
     }
     Fl_Tree::draw();
+    // the branches (Modules, Geometry, Mesh, Solver, Post-processing...): the
+    // row widgets of the leaves show their translated labels, but the branches
+    // have none, so draw theirs here; the item labels stay in English, as the
+    // paths of the tree are built from them
+    fl_font(FL_HELVETICA, FL_NORMAL_SIZE);
+    for(Fl_Tree_Item *n = first_visible_item(); n; n = n->next()) {
+      if(!n->visible_r() || !n->has_children() || !n->label()) continue;
+      const char *t = tr(n->label());
+      if(t == n->label()) continue;
+      int x = n->label_x();
+      if(x < 0) continue;
+      fl_color(color());
+      fl_rectf(x, n->y(), w() - x, n->h());
+      fl_color(FL_FOREGROUND_COLOR);
+      fl_draw(t, x, n->y(), w() - x, n->h(), FL_ALIGN_LEFT | FL_ALIGN_CLIP);
+    }
   }
 
 public:
@@ -485,7 +502,7 @@ template <class T> void onelabGroup::_addParameter(T &p)
     Fl_Widget *widget =
       addParameterWidget(p, 1, 1, ww * labelRatio, hh, labelRatio, p.getName(),
                          highlight, c, _tree->color(), _treeStrings);
-    widget->copy_label(p.getShortName().c_str());
+    widget->copy_label(tr(p.getShortName().c_str()));
     std::string help = p.getHelp();
     if(help.empty()) help = p.getLabel();
     if(help.empty()) help = p.getShortName();
@@ -1134,25 +1151,6 @@ void onelabGroup::_addGmshMenus()
   for(std::size_t i = 0; i < PView::list.size(); i++) _addViewMenu(i);
 
   _tree->sortorder(FL_TREE_SORT_ASCENDING);
-
-  // the branch rows that the tree builds by itself (the modules, Solver,
-  // Post-processing...): a row widget with the translated label, the item
-  // label staying in English (the paths of the tree use it)
-  {
-    Fl_Tree_Item *n0 = _tree->find_item("0Modules");
-    for(Fl_Tree_Item *n = n0; n; n = n->next()) {
-      if(n == n0 || n->widget()) continue;
-      const char *t = tr(n->label());
-      if(t == n->label()) continue;
-      std::string text(t);
-      _addRow(n, [text](int ww, int hh) {
-        Fl_Box *box = new Fl_Box(1, 1, ww, hh);
-        box->box(FL_NO_BOX);
-        box->align(FL_ALIGN_LEFT | FL_ALIGN_INSIDE | FL_ALIGN_CLIP);
-        box->copy_label(text.c_str());
-      });
-    }
-  }
 
   if(_firstBuild) {
     _firstBuild = false;

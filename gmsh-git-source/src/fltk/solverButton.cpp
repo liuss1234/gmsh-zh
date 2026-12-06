@@ -8,6 +8,7 @@
 #include "GmshMessage.h"
 #include "FlGui.h"
 #include "Options.h"
+#include "Translation.h"
 #include "onelabGroup.h"
 #include "onelabActions.h"
 #include "solverButton.h"
@@ -101,18 +102,18 @@ solverButton::solverButton(int x, int y, int w, int h, int num, Fl_Color col)
 
   _butt[1] = new Fl_Button(x + w - popw, y, popw, h, "@>");
   _butt[1]->align(FL_ALIGN_RIGHT | FL_ALIGN_INSIDE | FL_ALIGN_CLIP);
-  _butt[1]->tooltip("Show solver option menu");
+  _butt[1]->tooltip(tr("Show solver option menu"));
   _butt[1]->box(FL_FLAT_BOX);
   _butt[1]->color(col);
   _butt[1]->selection_color(col);
   _popup = new Fl_Menu_Button(x + w - popw, y, popw, h);
   _popup->type(Fl_Menu_Button::POPUP123);
-  _popup->add("Rename...", 0, (Fl_Callback *)solver_rename_cb,
+  _popup->add(tr("Rename..."), 0, (Fl_Callback *)solver_rename_cb,
               (void *)(intptr_t)num, 0);
-  _popup->add("Change Executable Location...", 0,
+  _popup->add(tr("Change Executable Location..."), 0,
               (Fl_Callback *)solver_change_exe_cb, (void *)(intptr_t)num,
               FL_MENU_DIVIDER);
-  _popup->add("Remove", 0, (Fl_Callback *)solver_remove_cb,
+  _popup->add(tr("Remove"), 0, (Fl_Callback *)solver_remove_cb,
               (void *)(intptr_t)num, 0);
 
   end();

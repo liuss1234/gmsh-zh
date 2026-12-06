@@ -235,7 +235,7 @@ void pluginWindow::_createDialogBox(GMSH_Plugin *p)
   d->title->labelsize(FL_NORMAL_SIZE + 3);
   d->title->align(FL_ALIGN_INSIDE | FL_ALIGN_LEFT);
   d->about = new Fl_Box(0, 0, IW, BH);
-  d->about->copy_label(p->getShortHelp().c_str());
+  d->about->copy_label(tr(p->getShortHelp().c_str()));
   d->about->align(FL_ALIGN_WRAP | FL_ALIGN_TOP | FL_ALIGN_LEFT |
                   FL_ALIGN_INSIDE);
 
@@ -297,7 +297,8 @@ void pluginWindow::_fillScroll(GMSH_Plugin *p)
   if(p) {
     scroll->insert(*p->dialogBox->group, 0);
     // a label, where '@' would start a symbol
-    std::string str = p->getHelp() + "\n\nAuthor(s): " + p->getAuthor();
+    std::string str = std::string(tr(p->getHelp().c_str())) +
+                      std::string(tr("\n\nAuthor(s): ")) + p->getAuthor();
     ReplaceSubStringInPlace("@", "@@", str);
     help->copy_label(str.c_str());
   }
@@ -321,15 +322,15 @@ pluginWindow::pluginWindow(int deltaFontSize)
   int height = std::max(CTX::instance()->pluginSize[1], height0);
 
   win = new paletteWindow(
-    width, height, CTX::instance()->nonModalWindows ? true : false, "Plugins",
+    width, height, CTX::instance()->nonModalWindows ? true : false, tr("Plugins"),
     CTX::instance()->pluginOffset, &CTX::instance()->pluginSize[0],
     &CTX::instance()->pluginSize[1]);
   win->box(GMSH_WINDOW_BOX);
 
   search = searchBox(
     WB, WB, width - 2 * WB, BH, tr("Search plugins"),
-    "Show only the plugins whose name or description match the regular\n"
-    "expression, whatever the case",
+    tr("Show only the plugins whose name or description match the regular\n"
+       "expression, whatever the case"),
     plugin_search_cb);
 
   // the name of each plugin, then what it does
@@ -354,7 +355,7 @@ pluginWindow::pluginWindow(int deltaFontSize)
     GMSH_Plugin *p = it->second;
     if(p->getType() == GMSH_Plugin::GMSH_POST_PLUGIN ||
        p->getType() == GMSH_Plugin::GMSH_MESH_PLUGIN) {
-      std::string line = p->getName() + "\t@C8" + p->getShortHelp();
+      std::string line = p->getName() + "\t@C8" + tr(p->getShortHelp().c_str());
       browser->add(line.c_str(), p);
       _createDialogBox(p);
       // put in the scroll when chosen
@@ -378,10 +379,10 @@ pluginWindow::pluginWindow(int deltaFontSize)
                          plugin_views_cb);
   views->browser->callback(plugin_browser_cb);
 
-  record = new Fl_Check_Button(WB, height - BH - WB, BB, BH, "Record");
+  record = new Fl_Check_Button(WB, height - BH - WB, BB, BH, tr("Record"));
   record->tooltip(
     tr("Append scripting command to file options when plugin is run"));
-  run = new Fl_Return_Button(width - BB - WB, height - BH - WB, BB, BH, "Run");
+  run = new Fl_Return_Button(width - BB - WB, height - BH - WB, BB, BH, tr("Run"));
   run->callback(plugin_run_cb);
 
   win->resizable(scroll);
@@ -435,7 +436,8 @@ void pluginWindow::updateCount()
 {
   int n = views->selectedCount();
   std::string str =
-    n ? "Runs on " + std::to_string(n) + (n > 1 ? " views" : " view") :
+    n ? std::string(tr("Runs on ")) + std::to_string(n) +
+          tr(n > 1 ? " views" : " view") :
         tr("Runs without a view");
   views->count->copy_label(str.c_str());
 }

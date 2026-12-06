@@ -26,6 +26,7 @@
 #include "MPrism.h"
 #include "MPyramid.h"
 #include "GmshMessage.h"
+#include "Translation.h"
 #include "OS.h"
 #include "fullMatrix.h"
 #include "BasisFactory.h"
@@ -1974,6 +1975,6 @@ void SetOrderN(GModel *m, int order, bool linear, bool incomplete,
     checkHighOrderTetrahedron("Volume mesh", m, bad, worst);
   }
 
-  Msg::StatusBar(true, "Done meshing order %d (Wall %gs, CPU %gs)", order,
+  Msg::StatusBar(true, tr("Done meshing order %d (Wall %gs, CPU %gs)"), order,
                  w2 - w1, t2 - t1);
 }

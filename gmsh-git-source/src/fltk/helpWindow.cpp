@@ -376,6 +376,50 @@ static std::string aboutText()
   return sstream.str();
 }
 
+// Fl_Help_View only wraps at spaces, and Chinese has none: break the long
+// unicode strings explicitly so that they stay inside the window
+static std::string wrapCJK(const std::string &s, std::size_t maxCols = 46)
+{
+  bool unicode = false;
+  for(unsigned char c : s)
+    if(c >= 0x80) {
+      unicode = true;
+      break;
+    }
+  if(!unicode) return s;
+  std::string out;
+  std::size_t col = 0;
+  for(std::size_t i = 0; i < s.size();) {
+    unsigned char c = s[i];
+    std::size_t len = 1;
+    int w = 1;
+    if(c < 0x80) {
+      len = 1;
+      w = 1;
+    }
+    else if((c >> 5) == 6) {
+      len = 2;
+      w = 2;
+    }
+    else if((c >> 4) == 14) {
+      len = 3;
+      w = 2;
+    }
+    else {
+      len = 4;
+      w = 2;
+    }
+    if(col + (std::size_t)w > maxCols && i > 0) {
+      out += "<br>";
+      col = 0;
+    }
+    out.append(s, i, len);
+    col += w;
+    i += len;
+  }
+  return out;
+}
+
 // a table of two columns, its rows shaded alternately, filtered by the
 // search box
 static std::string
@@ -401,8 +445,8 @@ usageTable(const std::vector<std::pair<std::string, std::string>> &rows,
        !filter.matches(tr(rows[i].second.c_str())))
       continue;
     s += std::string("<tr") + (n++ % 2 ? "" : " bgcolor=\"" + shade + "\"") +
-         "><td width=30%>" + tr(rows[i].first.c_str()) + "</td><td>" +
-         tr(rows[i].second.c_str()) + "</td></tr>";
+         "><td width=30%>" + wrapCJK(tr(rows[i].first.c_str())) +
+         "</td><td>" + wrapCJK(tr(rows[i].second.c_str())) + "</td></tr>";
   }
   return s + "</table>";
 }
@@ -412,9 +456,10 @@ static std::string usageText(const searchFilter &filter)
   std::string s = "<body link=\"" + linkColor() + "\">";
   s += tr("<h3>Keyboard shortcuts</h3>") + usageTable(GetShortcutsUsage(), filter);
   s += tr("<p><h3>Mouse actions</h3>") + usageTable(GetMouseUsage(), filter);
-  s += "<p>With a two-button mouse, the middle button is Shift+Left; with a "
-       "one-button mouse, the middle button is Shift+Left and the right "
-       "button Alt+Left.";
+  s += std::string("<p>") +
+       wrapCJK(tr("With a two-button mouse, the middle button is Shift+Left; "
+                  "with a one-button mouse, the middle button is Shift+Left "
+                  "and the right button Alt+Left."));
   s += tr("<p><h3>Command line switches</h3>") + usageTable(GetUsage(), filter);
   return s;
 }
@@ -536,8 +581,8 @@ helpWindow::helpWindow()
     browser->textsize(FL_NORMAL_SIZE - 2);
     browser->type(FL_MULTI_BROWSER);
     browser->callback(browser_cb);
-    browser->tooltip("Double-click to edit value; selected lines are copied "
-                     "to the clipboard");
+    browser->tooltip(tr("Double-click to edit value; selected lines are copied "
+                        "to the clipboard"));
 
     {
       Fl_Group *g = new Fl_Group(0, height - BH - WB, width, BH);
@@ -545,7 +590,7 @@ helpWindow::helpWindow()
       g->resizable(g2);
       g2->end();
       Fl_Return_Button *o = new Fl_Return_Button(
-        width - BB - WB, height - BH - WB, BB, BH, "Update");
+        width - BB - WB, height - BH - WB, BB, BH, tr("Update"));
       o->callback(help_options_cb);
       g->end();
     }

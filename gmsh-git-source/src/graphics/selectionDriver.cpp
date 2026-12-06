@@ -8,6 +8,7 @@
 #include <algorithm>
 #include <cstdlib>
 #include <map>
+#include "Translation.h"
 #include <set>
 #include "selectionDriver.h"
 #include "GmshDefines.h"
@@ -38,7 +39,7 @@ namespace {
   std::string entityNames(int type)
   {
     int dim = dimOf(type);
-    return dim < 0 ? "entities" : selectionDriver::entityKinds[dim].names;
+    return dim < 0 ? tr("entities") : tr(selectionDriver::entityKinds[dim].names);
   }
 
   // the type of the entities named "Point", "Curve", "Surface" or "Volume"
@@ -614,13 +615,14 @@ std::string selectionDriver::status() const
   if(!active()) return "";
   const phase &p = _phases[_phase];
   std::string what = p.what.empty() ? entityNames(type()) : p.what;
-  if(p.optional && _picked[_phase].empty()) what += " (if none, press 'e')";
-  std::string keys = p.count ? "" : "'e' to end selection";
+  if(p.optional && _picked[_phase].empty()) what += tr(" (if none, press 'e')");
+  std::string keys = p.count ? "" : tr("'e' to end selection");
   if(_anyPicked())
     keys +=
-      (keys.empty() ? "" : ", ") + std::string("'u' to undo last selection");
-  keys += (keys.empty() ? "" : " or ") + std::string("Escape to abort");
-  return "Select " + what + "\n[Press " + keys + "]";
+      (keys.empty() ? "" : ", ") + std::string(tr("'u' to undo last selection"));
+  keys += (keys.empty() ? "" : tr(" or ")) + std::string(tr("Escape to abort"));
+  return std::string(tr("Select")) + " " + what + std::string(tr("\n[Press")) +
+         " " + keys + "]";
 }
 
 bool selectionDriver::step(char ib, sceneView *s, const scenePicks &p)

@@ -5,6 +5,7 @@
 
 #include "GmshConfig.h"
 #include <algorithm>
+#include <cstdlib>
 #include <functional>
 #include <map>
 #include <mutex>
@@ -1367,11 +1368,17 @@ void FlGui::splitCurrentWindow(char how, double ratio)
 
 void fltkFontEngine(const std::string &engine)
 {
+  // The embedded fonts have no CJK glyphs. Use system-font textures in Chinese
+  // mode so translated messages in the graphic window remain readable.
+  const char *lang = std::getenv("GMSH_LANG");
+  bool chinese = !lang || (strlen(lang) >= 2 && lang[0] == 'z' && lang[1] == 'h');
+  std::string effective = (chinese && engine == "Embedded") ?
+                            "StringTexture" : engine;
   drawContextGlobal *old = drawContext::global();
-  if(old && old->getName() == engine) return;
-  if(engine == "StringTexture")
+  if(old && old->getName() == effective) return;
+  if(effective == "StringTexture")
     drawContext::setGlobal(new drawContextFltkStringTexture);
-  else if(engine == "Embedded")
+  else if(effective == "Embedded")
     drawContext::setGlobal(new drawContextFltkEmbedded);
   else
     drawContext::setGlobal(new drawContextFltk);

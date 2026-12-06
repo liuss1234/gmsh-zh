@@ -8,6 +8,7 @@
 
 #include "FlGui.h"
 #include "hintInput.h"
+#include "Translation.h"
 #include <algorithm>
 #include <deque>
 #include <string>
@@ -53,27 +54,28 @@ public:
     _box->box(GMSH_SIMPLE_TOP_BOX);
 
     _search =
-      searchBox(x + wb, y + wb, sw, bh, "Search messages",
-                "Show only the messages matching the regular expression,\n"
-                "whatever the case",
+      searchBox(x + wb, y + wb, sw, bh, tr("Search messages"),
+                tr("Show only the messages matching the regular expression,\n"
+                   "whatever the case"),
                 nullptr);
     _search->textsize(FL_NORMAL_SIZE - 1);
 
-    _copy = new Fl_Button(x + wb + sw + WB, y + wb, bb, bh, "Copy");
+    _copy = new Fl_Button(x + wb + sw + WB, y + wb, bb, bh, tr("Copy"));
     _copy->labelsize(FL_NORMAL_SIZE - 1);
     _copy->box(FL_THIN_UP_BOX);
-    _copy->tooltip("Copy the selected lines, or all of them, to the clipboard");
+    _copy->tooltip(
+      tr("Copy the selected lines, or all of them, to the clipboard"));
 
-    _save = new Fl_Button(x + sw + bb + 2 * WB, y + wb, bb, bh, "Save");
+    _save = new Fl_Button(x + sw + bb + 2 * WB, y + wb, bb, bh, tr("Save"));
     _save->labelsize(FL_NORMAL_SIZE - 1);
     _save->box(FL_THIN_UP_BOX);
 
-    _clear = new Fl_Button(x + sw + 2 * bb + 3 * WB, y + wb, bb, bh, "Clear");
+    _clear = new Fl_Button(x + sw + 2 * bb + 3 * WB, y + wb, bb, bh, tr("Clear"));
     _clear->labelsize(FL_NORMAL_SIZE - 1);
     _clear->box(FL_THIN_UP_BOX);
 
     _autoscroll = new Fl_Check_Button(x + sw + 3 * bb + 4 * WB, y + wb, 2 * bb,
-                                      bh, "Autoscroll messages");
+                                      bh, tr("Autoscroll messages"));
     _autoscroll->labelsize(FL_NORMAL_SIZE - 1);
     _autoscroll->type(FL_TOGGLE_BUTTON);
     _autoscroll->value(1);
@@ -89,7 +91,7 @@ public:
     _browser->textfont(FL_SCREEN);
 #endif
     _browser->type(FL_MULTI_BROWSER);
-    _browser->tooltip("Selected lines are copied to the clipboard");
+    _browser->tooltip(tr("Selected lines are copied to the clipboard"));
     _browser->end();
     end();
     resizable(_browser);

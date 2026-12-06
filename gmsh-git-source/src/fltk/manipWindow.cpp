@@ -11,6 +11,7 @@
 #include "openglWindow.h"
 #include "Options.h"
 #include "Context.h"
+#include "Translation.h"
 
 static void manip_update_cb(Fl_Widget *w, void *data)
 {
@@ -38,13 +39,13 @@ manipWindow::manipWindow(int deltaFontSize)
 
   win = new paletteWindow(width, height,
                           CTX::instance()->nonModalWindows ? true : false,
-                          "Manipulator", CTX::instance()->manipOffset);
+                          tr("Manipulator"), CTX::instance()->manipOffset);
   win->box(GMSH_WINDOW_BOX);
 
   // the names of the rows, then X, Y and Z sharing what is left; each line of
   // three is a row, which widens as one
   int x0 = WB + BB, w0 = width - 2 * WB - BB, cw = w0 / 3;
-  static const char *names[4] = {"", "Rotation", "Translation", "Scale"};
+  static const char *names[4] = {"", tr("Rotation"), tr("Translation"), tr("Scale")};
   static const char *xyz[3] = {"X", "Y", "Z"};
   static const char *tips[9] = {
     "General.RotationX",    "General.RotationY",    "General.RotationZ",
@@ -79,7 +80,7 @@ manipWindow::manipWindow(int deltaFontSize)
 
   {
     Fl_Button *o =
-      new Fl_Button(width - BB - WB, height - BH - WB, BB, BH, "Reset");
+      new Fl_Button(width - BB - WB, height - BH - WB, BB, BH, tr("Reset"));
     o->callback([](Fl_Widget *, void *) { setPointOfView("reset"); });
   }
 

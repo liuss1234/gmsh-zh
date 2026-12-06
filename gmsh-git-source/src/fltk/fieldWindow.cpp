@@ -139,7 +139,7 @@ fieldWindow::fieldWindow(int deltaFontSize)
 
   win = new paletteWindow(width, height,
                           CTX::instance()->nonModalWindows ? true : false,
-                          "Size fields", CTX::instance()->fieldOffset,
+                          tr("Size fields"), CTX::instance()->fieldOffset,
                           &CTX::instance()->fieldSize[0],
                           &CTX::instance()->fieldSize[1]);
   win->box(GMSH_WINDOW_BOX);
@@ -147,18 +147,18 @@ fieldWindow::fieldWindow(int deltaFontSize)
 #if defined(HAVE_MESH)
   int x = WB, y = WB, w = (width - 4 * WB) / 3;
 
-  Fl_Menu_Button *new_btn = new Fl_Menu_Button(x, y, w, BH, "New");
+  Fl_Menu_Button *new_btn = new Fl_Menu_Button(x, y, w, BH, tr("New"));
   FieldManager &fields = *GModel::current()->getFields();
 
   for(auto it = fields.mapTypeName.begin(); it != fields.mapTypeName.end(); it++)
     new_btn->add(it->first.c_str());
   new_btn->callback(field_new_cb);
 
-  delete_btn = new Fl_Button(x + w + WB, y, w, BH, "Delete");
+  delete_btn = new Fl_Button(x + w + WB, y, w, BH, tr("Delete"));
   delete_btn->callback(field_delete_cb, this);
 
   put_on_view_btn = new Fl_Menu_Button(
-    x + 2 * (w + WB), y, width - 2 * WB - 2 * (w + WB), BH, "Visualize");
+    x + 2 * (w + WB), y, width - 2 * WB - 2 * (w + WB), BH, tr("Visualize"));
   put_on_view_btn->callback(field_put_on_view_cb, this);
 
   y += BH + WB;
@@ -171,8 +171,8 @@ fieldWindow::fieldWindow(int deltaFontSize)
   w = width - 2 * WB;
   int h = height - y - WB;
   empty_message = new Fl_Box(x, y, w, h,
-                             "Create a new field\n\n"
-                             "- or -\n\nSelect a field in the list");
+                             tr("Create a new field\n\n"
+                                "- or -\n\nSelect a field in the list"));
   empty_message->align(FL_ALIGN_CENTER);
 
   editor_group = new Fl_Group(x, y, w, h);
@@ -201,7 +201,7 @@ fieldWindow::fieldWindow(int deltaFontSize)
   options_scroll->end();
 
   Fl_Button *apply_btn =
-    new Fl_Return_Button(x + w - BB, y + h - BH, BB, BH, "Apply");
+    new Fl_Return_Button(x + w - BB, y + h - BH, BB, BH, tr("Apply"));
   apply_btn->callback(field_apply_cb, this);
 
   background_btn = new Fl_Round_Button(x, y + h - BH, w - BB - WB, BH,
@@ -271,7 +271,7 @@ void fieldWindow::loadFieldViewList()
     put_on_view_btn->deactivate();
   for(std::size_t i = 0; i < PView::list.size(); i++) {
     std::ostringstream s;
-    s << "Put on View [" << i << "]";
+    s << tr("Put on View [") << i << "]";
     put_on_view_btn->add(s.str().c_str());
   }
 #endif

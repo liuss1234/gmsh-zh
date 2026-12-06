@@ -229,7 +229,7 @@ partitionWindow::partitionWindow(int deltaFontSize)
   int y = 0;
 
   win = new paletteWindow(w, h, CTX::instance()->nonModalWindows ? true : false,
-                          "Partition", CTX::instance()->partOffset);
+                          tr("Partition"), CTX::instance()->partOffset);
   win->box(GMSH_WINDOW_BOX);
   win->callback((Fl_Callback *)partition_cancel_cb, this);
 
@@ -240,7 +240,7 @@ partitionWindow::partitionWindow(int deltaFontSize)
     Fl_Group *g = new Fl_Group(0, y, w, GH);
     // Partitioner
     {
-      Fl_Choice *const o = new Fl_Choice(WB, y, BB, BH, "Partitioner");
+      Fl_Choice *const o = new Fl_Choice(WB, y, BB, BH, tr("Partitioner"));
       choicePartitioner = o;
       o->menu(partitionTypeMenu);
       o->callback((Fl_Callback *)partition_select_groups_cb, this);
@@ -305,7 +305,7 @@ partitionWindow::partitionWindow(int deltaFontSize)
     Fl_Group *g = new Fl_Group(0, y, w, GH);
     // Algorithm
     {
-      Fl_Choice *const o = new Fl_Choice(WB, y, BB, BH, "Algorithm");
+      Fl_Choice *const o = new Fl_Choice(WB, y, BB, BH, tr("Algorithm"));
       choiceMetisAlg = o;
       o->tooltip("Mesh.MetisAlgorithm");
       o->menu(metisAlgMenu);
@@ -388,13 +388,13 @@ partitionWindow::partitionWindow(int deltaFontSize)
     y += 2 + WB;
     // Defaults Button [1]
     {
-      Fl_Button *const o = new Fl_Button(WB, y, BB, BH, "Defaults");
+      Fl_Button *const o = new Fl_Button(WB, y, BB, BH, tr("Defaults"));
       o->callback((Fl_Callback *)partition_defaults_cb, this);
     }
     // Partition Button [2]
     {
       Fl_Return_Button *const o =
-        new Fl_Return_Button(w - (WB + BB), y, BB, BH, "Partition");
+        new Fl_Return_Button(w - (WB + BB), y, BB, BH, tr("Partition"));
       o->callback((Fl_Callback *)partition_partition_cb, this);
     }
     y += BH + WB;

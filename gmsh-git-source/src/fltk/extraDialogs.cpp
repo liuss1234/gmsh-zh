@@ -24,6 +24,7 @@
 #include "paletteWindow.h"
 #include "Options.h"
 #include "drawContext.h"
+#include "Translation.h"
 #include "GModel.h"
 #include "Context.h"
 #include "PView.h"
@@ -74,21 +75,22 @@ int arrowEditor(const char *title, double &a, double &b, double &c)
     editor->window =
       new paletteWindow(2 * BB + 3 * WB, 4 * BH + 3 * WB,
                         CTX::instance()->nonModalWindows ? true : false);
-    editor->sa = new Fl_Value_Slider(WB, WB, BB, BH, "Head radius");
+    editor->sa = new Fl_Value_Slider(WB, WB, BB, BH, tr("Head radius"));
     editor->sa->tooltip("General.ArrowHeadRadius");
     editor->sa->type(FL_HOR_SLIDER);
     editor->sa->align(FL_ALIGN_RIGHT);
-    editor->sb = new Fl_Value_Slider(WB, WB + BH, BB, BH, "Stem length");
+    editor->sb = new Fl_Value_Slider(WB, WB + BH, BB, BH, tr("Stem length"));
     editor->sb->tooltip("General.ArrowStemLength");
     editor->sb->type(FL_HOR_SLIDER);
     editor->sb->align(FL_ALIGN_RIGHT);
-    editor->sc = new Fl_Value_Slider(WB, WB + 2 * BH, BB, BH, "Stem radius");
+    editor->sc = new Fl_Value_Slider(WB, WB + 2 * BH, BB, BH, tr("Stem radius"));
     editor->sc->tooltip("General.ArrowStemRadius");
     editor->sc->type(FL_HOR_SLIDER);
     editor->sc->align(FL_ALIGN_RIGHT);
-    editor->apply = new Fl_Return_Button(WB, 2 * WB + 3 * BH, BB, BH, "Apply");
+    editor->apply =
+      new Fl_Return_Button(WB, 2 * WB + 3 * BH, BB, BH, tr("Apply"));
     editor->cancel =
-      new Fl_Button(2 * WB + BB, 2 * WB + 3 * BH, BB, BH, "Cancel");
+      new Fl_Button(2 * WB + BB, 2 * WB + 3 * BH, BB, BH, tr("Cancel"));
     editor->window->end();
     editor->window->hotspot(editor->window);
   }
@@ -175,11 +177,11 @@ public:
     Fl_Box *b1 = new Fl_Box(WB, WB, w, BH, _commandLabel.c_str());
     b1->align(FL_ALIGN_INSIDE | FL_ALIGN_LEFT);
     input = new Fl_Input(WB, WB + BH, w - 2 * WB, BH);
-    Fl_Box *b2 = new Fl_Box(WB, 2 * WB + 2 * BH, w, BH, "History:");
+    Fl_Box *b2 = new Fl_Box(WB, 2 * WB + 2 * BH, w, BH, tr("History:"));
     b2->align(FL_ALIGN_INSIDE | FL_ALIGN_LEFT);
     browser =
       new historyBrowser(WB, 2 * WB + 3 * BH, w - 2 * WB, h - 4 * BH - 4 * WB);
-    cancel = new Fl_Button(w - WB - BB, h - WB - BH, BB, BH, "Cancel");
+    cancel = new Fl_Button(w - WB - BB, h - WB - BH, BB, BH, tr("Cancel"));
     ok = new Fl_Return_Button(w - 2 * WB - 2 * BB, h - WB - BH, BB, BH,
                               _okLabel.c_str());
     Fl_Box *b3 = new Fl_Box(WB, h - WB - BB, WB, WB);
@@ -261,8 +263,8 @@ std::string connectionChooser()
 {
   if(!_connectionChooser) {
     _connectionChooser =
-      new historyChooser("connection", "Remote Start",
-                         "Command:", "./gmsh ../tutorials/view3.pos", "Run");
+      new historyChooser("connection", tr("Remote Start"), tr("Command:"),
+                         "./gmsh ../tutorials/view3.pos", tr("Run"));
     _connectionChooser->browser->callback(connection_select_cb);
   }
   return _connectionChooser->run();
@@ -278,8 +280,9 @@ static void pattern_select_cb(Fl_Widget *w, void *data)
 std::string patternChooser()
 {
   if(!_patternChooser) {
-    _patternChooser = new historyChooser("pattern", "Watch Pattern",
-                                         "Pattern:", "output/*.msh", "Watch");
+    _patternChooser =
+      new historyChooser("pattern", tr("Watch Pattern"), tr("Pattern:"),
+                         "output/*.msh", tr("Watch"));
     _patternChooser->browser->callback(pattern_select_cb);
   }
   return _patternChooser->run();

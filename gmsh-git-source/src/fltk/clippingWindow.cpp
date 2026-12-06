@@ -417,9 +417,10 @@ void clippingWindow::updateCount()
 {
   int n = targets->selectedCount();
   std::string str = group[0]->visible() ?
-                      "Plane " + std::to_string(choice->value()) + " clips " :
-                      "The box clips ";
-  str += std::to_string(n) + " of " + std::to_string(browser->size());
+                      std::string(tr("Plane ")) +
+                        std::to_string(choice->value()) + tr(" clips ") :
+                      std::string(tr("The box clips "));
+  str += std::to_string(n) + tr(" of ") + std::to_string(browser->size());
   targets->count->copy_label(str.c_str());
 }
 

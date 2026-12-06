@@ -543,8 +543,9 @@ test:
 #endif
     if(confirmOverwrite) {
       if(!StatFile(name))
-        if(!fl_choice("File '%s' already exists.\n\nDo you want to replace it?",
-                      tr("Cancel"), tr("Replace"), nullptr, name.c_str()))
+        if(!fl_choice(
+             tr("File '%s' already exists.\n\nDo you want to replace it?"),
+             tr("Cancel"), tr("Replace"), nullptr, name.c_str()))
           goto test;
     }
     int i = fileChooserGetFilter();
@@ -584,8 +585,9 @@ test:
 #endif
     if(confirmOverwrite) {
       if(!StatFile(name))
-        if(!fl_choice("File '%s' already exists.\n\nDo you want to replace it?",
-                      tr("Cancel"), tr("Replace"), nullptr, name.c_str()))
+        if(!fl_choice(
+             tr("File '%s' already exists.\n\nDo you want to replace it?"),
+             tr("Cancel"), tr("Replace"), nullptr, name.c_str()))
           goto test;
     }
     rename(GModel::current()->getFileName().c_str(), name.c_str());
@@ -761,8 +763,9 @@ void saveMesh()
   }
   if(CTX::instance()->confirmOverwrite) {
     if(!StatFile(name))
-      if(!fl_choice("File '%s' already exists.\n\nDo you want to replace it?",
-                    tr("Cancel"), tr("Replace"), nullptr, name.c_str()))
+      if(!fl_choice(
+           tr("File '%s' already exists.\n\nDo you want to replace it?"),
+           tr("Cancel"), tr("Replace"), nullptr, name.c_str()))
         return;
   }
   CreateOutputFile(name, CTX::instance()->mesh.fileFormat);

@@ -231,7 +231,7 @@ highOrderToolsWindow::highOrderToolsWindow(int deltaFontSize)
 
   win = new paletteWindow(width, height,
                           CTX::instance()->nonModalWindows ? true : false,
-                          "High-order tools",
+                          tr("High-order tools"),
                           CTX::instance()->hotOffset);
   win->box(GMSH_WINDOW_BOX);
 
@@ -264,7 +264,7 @@ highOrderToolsWindow::highOrderToolsWindow(int deltaFontSize)
   {
     y += BH;
     Fl_Box *b = new Fl_Box(x - WB, y, width - 2 * WB, BH,
-                           "1. Generation of high-order nodes");
+                           tr("1. Generation of high-order nodes"));
     b->align(FL_ALIGN_LEFT | FL_ALIGN_INSIDE);
   }
 
@@ -291,7 +291,7 @@ highOrderToolsWindow::highOrderToolsWindow(int deltaFontSize)
 
   y += BH;
 
-  push[0] = new Fl_Button(width - BB - 2 * WB, y, BB, BH, "Generate");
+  push[0] = new Fl_Button(width - BB - 2 * WB, y, BB, BH, tr("Generate"));
   push[0]->callback(highordertools_runp_cb);
 
   {
@@ -304,7 +304,7 @@ highOrderToolsWindow::highOrderToolsWindow(int deltaFontSize)
   {
     y += BH;
     Fl_Box *b = new Fl_Box(x - WB, y, width - 2 * WB, BH,
-                           "2. Regularization of high-order elements");
+                           tr("2. Regularization of high-order elements"));
     b->align(FL_ALIGN_LEFT | FL_ALIGN_INSIDE);
   }
 
@@ -316,7 +316,7 @@ highOrderToolsWindow::highOrderToolsWindow(int deltaFontSize)
     {"Boundary Layer Curving (experimental)", 0, nullptr, nullptr},
     {nullptr}};
   for(Fl_Menu_Item *m = menu_method; m->text; m++) m->text = tr(m->text);
-  choice[2] = new Fl_Choice(x, y, IW, BH, "Algorithm");
+  choice[2] = new Fl_Choice(x, y, IW, BH, tr("Algorithm"));
   choice[2]->align(FL_ALIGN_RIGHT);
   choice[2]->menu(menu_method);
   choice[2]->callback(chooseopti_cb);
@@ -375,7 +375,7 @@ highOrderToolsWindow::highOrderToolsWindow(int deltaFontSize)
   value[3]->value(CTX::instance()->mesh.hoIterMax);
 
   y += BH;
-  value[4] = new Fl_Value_Input(x, y, IW, BH, "Max. number of barrier updates");
+  value[4] = new Fl_Value_Input(x, y, IW, BH, tr("Max. number of barrier updates"));
   value[4]->minimum(1);
   value[4]->maximum(100);
   if(CTX::instance()->inputScrolling) value[4]->step(1);
@@ -390,14 +390,14 @@ highOrderToolsWindow::highOrderToolsWindow(int deltaFontSize)
   for(Fl_Menu_Item *m = menu_strategy; m->text; m++) m->text = tr(m->text);
 
   y += BH;
-  choice[3] = new Fl_Choice(x, y, IW, BH, "Strategy");
+  choice[3] = new Fl_Choice(x, y, IW, BH, tr("Strategy"));
   choice[3]->menu(menu_strategy);
   choice[3]->align(FL_ALIGN_RIGHT);
   choice[3]->callback(chooseopti_strategy);
 
   y += BH;
   value[9] =
-    new Fl_Value_Input(x, y, IW, BH, "Max. number of patch adaptation iter.");
+    new Fl_Value_Input(x, y, IW, BH, tr("Max. number of patch adaptation iter."));
   value[9]->minimum(1);
   value[9]->maximum(100);
   if(CTX::instance()->inputScrolling) value[9]->step(1);
@@ -406,7 +406,7 @@ highOrderToolsWindow::highOrderToolsWindow(int deltaFontSize)
   value[9]->deactivate();
 
   y += BH;
-  value[10] = new Fl_Value_Input(x, y, IW, BH, "Num. layer adaptation factor");
+  value[10] = new Fl_Value_Input(x, y, IW, BH, tr("Num. layer adaptation factor"));
   value[10]->align(FL_ALIGN_RIGHT);
   value[10]->minimum(1);
   value[10]->maximum(100);
@@ -467,7 +467,7 @@ highOrderToolsWindow::highOrderToolsWindow(int deltaFontSize)
   int height = 24 * BH;
   win = new paletteWindow(width, height,
                           CTX::instance()->nonModalWindows ? true : false,
-                          "High-order tools",
+                          tr("High-order tools"),
                           CTX::instance()->hotOffset);
   win->box(GMSH_WINDOW_BOX);
 

@@ -14,6 +14,7 @@
 
 #include "GmshConfig.h"
 #include "GmshMessage.h"
+#include "Translation.h"
 #include "MVertex.h"
 #include "Numeric.h"
 #include "Context.h"
@@ -691,7 +692,7 @@ static void Mesh1D(GModel *m)
   CheckEmptyMesh(m, 1);
   double t2 = Cpu(), w2 = TimeOfDay();
   CTX::instance()->mesh.timer[0] = w2 - w1;
-  Msg::StatusBar(true, "Done meshing 1D (Wall %gs, CPU %gs)",
+  Msg::StatusBar(true, tr("Done meshing 1D (Wall %gs, CPU %gs)"),
                  CTX::instance()->mesh.timer[0], t2 - t1);
 }
 
@@ -958,7 +959,7 @@ static void Mesh2D(GModel *m)
 
   double t2 = Cpu(), w2 = TimeOfDay();
   CTX::instance()->mesh.timer[1] = w2 - w1;
-  Msg::StatusBar(true, "Done meshing 2D (Wall %gs, CPU %gs)",
+  Msg::StatusBar(true, tr("Done meshing 2D (Wall %gs, CPU %gs)"),
                  CTX::instance()->mesh.timer[1], t2 - t1);
   PrintMesh2dStatistics(m);
 }
@@ -1120,7 +1121,7 @@ static void Mesh3D(GModel *m)
   CheckEmptyMesh(m, 3);
   double t2 = Cpu(), w2 = TimeOfDay();
   CTX::instance()->mesh.timer[2] = w2 - w1;
-  Msg::StatusBar(true, "Done meshing 3D (Wall %gs, CPU %gs)",
+  Msg::StatusBar(true, tr("Done meshing 3D (Wall %gs, CPU %gs)"),
                  CTX::instance()->mesh.timer[2], t2 - t1);
 }
 

@@ -123,13 +123,13 @@ public:
   std::string getType() const
   {
     if(_e->dim() == 0)
-      return "Point";
+      return tr("Point");
     else if(_e->dim() == 1)
-      return "Curve";
+      return tr("Curve");
     else if(_e->dim() == 2)
-      return "Surface";
+      return tr("Surface");
     else
-      return "Volume";
+      return tr("Volume");
   }
   char getVisibility() const { return _e->getVisibility(); }
   void setVisibility(char val, bool recursive = false, bool allmodels = false)
@@ -166,13 +166,13 @@ public:
   std::string getType() const
   {
     if(_dim == 0)
-      return "Point";
+      return tr("Point");
     else if(_dim == 1)
-      return "Curve";
+      return tr("Curve");
     else if(_dim == 2)
-      return "Surface";
+      return tr("Surface");
     else
-      return "Volume";
+      return tr("Volume");
   }
   char getVisibility() const { return _visible; }
   void setVisibility(char val, bool recursive = false, bool allmodels = false)
@@ -251,7 +251,7 @@ public:
   }
   ~VisPartition() {}
   int getTag() const { return _tag; }
-  std::string getType() const { return "Partition"; }
+  std::string getType() const { return tr("Partition"); }
   char getVisibility() const { return _visible; }
   // only mark the partition in the browser, without touching the entities
   void setListVisibility(char val) { _visible = val; }
@@ -659,8 +659,8 @@ static void _add_physical_group(int dim, int num, std::vector<GEntity *> &ge,
   if(name.empty()) name = oldLabels[num];
   if(name.size()) name = std::string(" - ") + name;
   std::ostringstream group;
-  group << path << tr("Physical ") << selectionDriver::entityKinds[dim].name << " "
-        << num << name << "/";
+  group << path << tr("Physical ") << tr(selectionDriver::entityKinds[dim].name)
+        << " " << num << name << "/";
   Fl_Tree_Item *n = tree->add(group.str().c_str());
   if(n) n->close();
   for(std::size_t i = 0; i < ge.size(); i++)
@@ -859,7 +859,7 @@ static void list_only_cb(Fl_Widget *w, void *data) { updateVisibilityList(); }
 
 static void visibility_save_cb(Fl_Widget *w, void *data)
 {
-  Msg::StatusBar(true, "Appending visibility and colors to '%s'...",
+  Msg::StatusBar(true, tr("Appending visibility and colors to '%s'..."),
                  GModel::current()->getFileName().c_str());
   scriptSaveVisibilityAndColors(GModel::current()->getFileName());
   Msg::StatusBar(true, tr("Done appending visibility and colors"));
@@ -876,7 +876,7 @@ static const char *_rowSection(int row)
 {
   return row < ROW_ENTITIES ? tr("Mesh") :
          row < ROW_PHYSICALS ? tr("Elementary entities") :
-                               "Physical groups";
+                               tr("Physical groups");
 }
 
 // the name of what a row shows or hides: tr("Node"), tr("Element"), "Point"...
@@ -1019,21 +1019,23 @@ static void _visibility_interactive(int row, bool show)
   bool physical = (row >= ROW_PHYSICALS);
   bool elements = (row == ROW_ELEMENTS);
   int dim = (row - ROW_ENTITIES) % 4, what;
-  std::string str = physical ? "physical " : "";
+  std::string str = physical ? std::string(tr("physical")) + " " : "";
   if(elements) {
     what = ENT_ALL;
-    str += "elements";
+    str += tr("elements");
   }
   else {
     what = selectionDriver::entityKinds[dim].type;
-    str += selectionDriver::entityKinds[dim].names;
+    str += tr(selectionDriver::entityKinds[dim].names);
     // the surfaces and volumes are drawn by their mesh once they have one
     if(dim < 2 || GModel::current()->getMeshStatus() < dim)
       selectionDriver::show(what);
   }
-  str += show ? " to show" : " to hide";
-  std::string status = "Select " + str + "\n[Press " +
-                       (show ? "" : "'u' to undo or ") + "Escape to abort]";
+  str += show ? tr(" to show") : tr(" to hide");
+  std::string status = std::string(tr("Select")) + " " + str +
+                       std::string(tr("\n[Press")) + " " +
+                       (show ? "" : tr("'u' to undo or ")) +
+                       std::string(tr("Escape to abort")) + "]";
 
   // what was picked last, for an undo, and when (the model or its mesh may
   // change meanwhile, and what an undo would show again be gone)
@@ -1182,7 +1184,7 @@ visibilityWindow::visibilityWindow(int deltaFontSize)
 
   win = new paletteWindow(width, height,
                           CTX::instance()->nonModalWindows ? true : false,
-                          "Visibility",
+                          tr("Visibility"),
                           CTX::instance()->visOffset);
   win->box(GMSH_WINDOW_BOX);
 
@@ -1238,7 +1240,7 @@ visibilityWindow::visibilityWindow(int deltaFontSize)
       o4->box(FL_THIN_DOWN_BOX);
       o4->color(FL_BACKGROUND2_COLOR);
       o4->align(FL_ALIGN_LEFT | FL_ALIGN_INSIDE);
-      o4->tooltip("Sort by name");
+      o4->tooltip(tr("Sort by name"));
       o4->callback(visibility_sort_cb, (void *)"name");
 
       gg->resizable(o4);
@@ -1262,7 +1264,7 @@ visibilityWindow::visibilityWindow(int deltaFontSize)
     static Fl_Menu_Item browser_type_table[] = {
       {tr("Models"), 0, list_only_cb},
       {tr("Elementary entities"), 0, list_only_cb},
-      {"Physical groups", 0, list_only_cb},
+      {tr("Physical groups"), 0, list_only_cb},
       {tr("Mesh partitions"), 0, list_only_cb},
       {nullptr}};
     for(Fl_Menu_Item *m = browser_type_table; m->text; m++) m->text = tr(m->text);
@@ -1275,8 +1277,8 @@ visibilityWindow::visibilityWindow(int deltaFontSize)
 
     search = searchBox(
       2 * WB + w1 + WB, height - 2 * BH - 3 * WB, w2, BH, tr("Filter list"),
-      "Show only the entries matching the regular expression,\n"
-      "whatever the case",
+      tr("Show only the entries matching the regular expression,\n"
+         "whatever the case"),
       list_only_cb);
 
     Fl_Return_Button *b1 = new Fl_Return_Button(
@@ -1300,9 +1302,9 @@ visibilityWindow::visibilityWindow(int deltaFontSize)
 
     tree_create =
       new Fl_Button(2 * WB, 2 * WB + BH, brw, height - 6 * WB - 3 * BH,
-                    "The model contains more than 10 thousand entities,\n"
-                    "which might slow down the tree browser.\n\n"
-                    "Create tree browser anyway?");
+                    tr("The model contains more than 10 thousand entities,\n"
+                       "which might slow down the tree browser.\n\n"
+                       "Create tree browser anyway?"));
     tree_create->callback(build_tree_cb);
 
     Fl_Return_Button *b1 = new Fl_Return_Button(
@@ -1328,10 +1330,11 @@ visibilityWindow::visibilityWindow(int deltaFontSize)
       input[row] = new Fl_Input(width / 2 - WB / 2 - IW, yy, IW, BH);
       input[row]->align(FL_ALIGN_LEFT);
       input[row]->value("*");
-      input[row]->label(_rowName(row));
-      std::string name = _rowName(row);
-      name[0] = tolower(name[0]);
-      input[row]->copy_tooltip(("Enter " + name + " number, or *").c_str());
+      input[row]->label(tr(_rowName(row)));
+      std::string name = tr(_rowName(row));
+      if(name[0] >= 'A' && name[0] <= 'Z') name[0] = tolower(name[0]);
+      input[row]->copy_tooltip(
+        (tr("Enter ") + name + tr(" number, or *")).c_str());
 
       Fl_Button *o1 = new Fl_Button(width / 2 + WB / 2, yy, CC, BH, tr("Show"));
       o1->callback(visibility_number_show_cb, (void *)(intptr_t)row);
@@ -1363,19 +1366,19 @@ visibilityWindow::visibilityWindow(int deltaFontSize)
       }
       std::string names =
         row == ROW_ELEMENTS ?
-          "elements" :
-          selectionDriver::entityKinds[(row - ROW_ENTITIES) % 4].names;
+          tr("elements") :
+          tr(selectionDriver::entityKinds[(row - ROW_ENTITIES) % 4].names);
       Fl_Button *hide = new Fl_Button(ll, yy, IW, BH);
-      hide->copy_label(("Hide " + names).c_str());
+      hide->copy_label((std::string(tr("Hide")) + " " + names).c_str());
       hide->callback(visibility_pick_hide_cb, (void *)(intptr_t)row);
       Fl_Button *show = new Fl_Button(ll2, yy, IW, BH);
-      show->copy_label(("Show " + names).c_str());
+      show->copy_label((std::string(tr("Show")) + " " + names).c_str());
       show->callback(visibility_pick_show_cb, (void *)(intptr_t)row);
       yy += BH;
     }
 
     Fl_Button *all = new Fl_Button(ll + IW + WB, 2 * WB + 2 * BH, 2 * BH,
-                                   11 * BH, "Show\nAll");
+                                   11 * BH, tr("Show\nAll"));
     all->callback(visibility_show_all_cb);
 
     g->end();
@@ -1410,7 +1413,7 @@ visibilityWindow::visibilityWindow(int deltaFontSize)
     b->align(FL_ALIGN_LEFT | FL_ALIGN_INSIDE);
 
     butt[0] = new Fl_Check_Button(WB + aw + WB, height - BH - WB, 2 * aw, BH,
-                                  "recursively");
+                                  tr("recursively"));
     butt[0]->value(1);
 
     butt[1] = new Fl_Check_Button(WB + 3 * aw + 2 * WB, height - BH - WB,
@@ -1420,7 +1423,7 @@ visibilityWindow::visibilityWindow(int deltaFontSize)
     g->end();
 
     Fl_Button *o1 =
-      new Fl_Button(width - CC - WB, height - BH - WB, CC, BH, "Save");
+      new Fl_Button(width - CC - WB, height - BH - WB, CC, BH, tr("Save"));
     o1->callback(visibility_save_cb);
   }
 

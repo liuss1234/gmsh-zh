@@ -24,6 +24,7 @@
 #include "SPoint3.h"
 #include "SVector3.h"
 #include "mathEvaluator.h"
+#include "Translation.h"
 #if defined(HAVE_PARSER)
 #include "Parser.h"
 #endif
@@ -171,11 +172,11 @@ void shapePlacement::planePoint(drawContext *ctx, double x, double y,
 std::string shapePlacement::planeName() const
 {
   int k = planeAxis(_plane);
-  if(k < 0) return "the plane facing the view";
+  if(k < 0) return tr("the plane facing the view");
   double pos[3], off = 0.;
   if(_locked[k] && position(pos)) off = pos[k];
   char tmp[64];
-  snprintf(tmp, sizeof(tmp), "the plane %c = %g", "xyz"[k], off);
+  snprintf(tmp, sizeof(tmp), tr("the plane %c = %g"), "xyz"[k], off);
   return tmp;
 }
 
@@ -565,9 +566,9 @@ public:
   int type() const override { return ENT_NONE; }
   std::string status(sceneView *) const override
   {
-    return "Click to place it, on the model or the work plane, or type its "
-           "values\n[Press 'e' to add it, x, y or z to lock a coordinate, "
-           "Escape to stop]";
+    return tr("Click to place it, on the model or the work plane, or type its "
+              "values\n[Press 'e' to add it, x, y or z to lock a coordinate, "
+              "Escape to stop]");
   }
   void begin() override { shapePlacement::start(_shape, _values, _changed); }
   bool ownsHover() const override { return true; }
@@ -590,10 +591,10 @@ public:
     std::string text = tmp;
     if(on) {
       std::string info = on->getInfoString(true, true);
-      text += "\non " + info.substr(0, info.find('\n'));
+      text += std::string(tr("\non ")) + info.substr(0, info.find('\n'));
     }
     else
-      text += "\non " + p->planeName();
+      text += std::string(tr("\non ")) + p->planeName();
     s->drawTooltip(text);
   }
   bool step(char ib, sceneView *s, const scenePicks &) override

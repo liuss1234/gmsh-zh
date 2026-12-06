@@ -185,7 +185,7 @@ void modelsMenu()
   int selected = 0;
   for(std::size_t i = 0; i < GModel::list.size(); i++) {
     std::ostringstream sstream;
-    sstream << "Model " << i;
+    sstream << tr("Model ") << i;
     if(GModel::list[i]->getName().size())
       sstream << " - " << GModel::list[i]->getName();
     sstream << " ";
@@ -1397,15 +1397,15 @@ void graphicWindow::saveMessages(const char *filename)
   FILE *fp = Fopen(filename, "w");
 
   if(!fp) {
-    Msg::Error("Unable to open file '%s'", filename);
+    Msg::Error(tr("Unable to open file '%s'"), filename);
     return;
   }
 
-  Msg::StatusBar(true, "Writing '%s'...", filename);
+  Msg::StatusBar(true, tr("Writing '%s'..."), filename);
   for(int i = 1; i <= _browser->size(); i++) {
     fprintf(fp, "%s\n", withoutFormat(_browser->text(i)));
   }
-  Msg::StatusBar(true, "Done writing '%s'", filename);
+  Msg::StatusBar(true, tr("Done writing '%s'"), filename);
   fclose(fp);
 }
 
