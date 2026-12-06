@@ -810,7 +810,6 @@ static const std::map<std::string, std::string> zh = {
   {"Data source for vector fields", "矢量场数据源"},
   {"View colors", "视图颜色"},
   {"Predefined colormap", "预定义色图"},
-  {"Open CASCADE model healing options:", "OpenCASCADE 模型修复选项："},
   {"A single section is open at a time: click to let several be open at once", "每次只展开一节：单击可允许多节同时展开"},
   {"Several sections can be open at once: click to open a single one at a time", "允许多节同时展开：单击可改为每次只展开一节"},
   {"Applies to this view only", "仅应用于当前视图"},

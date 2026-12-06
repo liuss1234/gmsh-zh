@@ -10,6 +10,7 @@
 #include "PView.h"
 #include "PViewData.h"
 #include "PViewOptions.h"
+#include "Translation.h"
 
 targetList::targetList(int x, int y, int w, int rowHeight,
                        const std::vector<const char *> &buttons,
@@ -22,7 +23,8 @@ targetList::targetList(int x, int y, int w, int rowHeight,
   count = new Fl_Box(x, y, w, rowHeight);
   count->align(FL_ALIGN_LEFT | FL_ALIGN_INSIDE);
   for(const char *b : buttons) {
-    Fl_Button *o = new Fl_Button(x, y, rowHeight, rowHeight, b);
+    Fl_Button *o = new Fl_Button(x, y, rowHeight, rowHeight, tr(b));
+    // the callback keys stay in English, whatever the language of the button
     o->callback(cb, (void *)b);
     _buttons.push_back(o);
   }

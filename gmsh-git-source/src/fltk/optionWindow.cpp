@@ -1113,7 +1113,7 @@ optionWindow::optionWindow(int deltaFontSize) : gmpdoption(nullptr)
   // the views whose options change together: the one shown and the selected
   viewList =
     new targetList(L + WB, 2 * WB + 2 * BH, winWidth - 2 * L - 2 * WB, BH,
-                   {"All", "Visible", tr("Only this")}, options_select_views_cb);
+                   {"All", "Visible", "Only this"}, options_select_views_cb);
   viewList->browser->callback(options_browser_cb);
   viewList->hide();
 
@@ -1238,9 +1238,9 @@ optionWindow::optionWindow(int deltaFontSize) : gmpdoption(nullptr)
       button(x, y, "Select", general_options_rotation_center_select_cb);
     return 0;
   };
-  b.custom[tr("Show session file")] = showFile("session");
-  b.custom[tr("Show option file")] = showFile("option");
-  b.custom[tr("Restore default options")] = [](int x, int y, int width) {
+  b.custom["Show session file"] = showFile("session");
+  b.custom["Show option file"] = showFile("option");
+  b.custom["Restore default options"] = [](int x, int y, int width) {
     Fl_Button *p = new Fl_Button(x, y, width - 4 * WB, BH,
                                  tr("Restore all options to default settings"));
     p->callback(options_restore_defaults_cb);
@@ -1250,16 +1250,16 @@ optionWindow::optionWindow(int deltaFontSize) : gmpdoption(nullptr)
       p->labelcolor(FL_DARK_RED);
     return 1;
   };
-  b.custom[tr("Fit axes to visible")] = [this](int x, int y, int) {
+  b.custom["Fit axes to visible"] = [this](int x, int y, int) {
     general.fitAxes = new Fl_Button(x, y, IW, BH, tr("Fit to visible"));
     general.fitAxes->callback(general_options_axes_fit_cb);
     return 1;
   };
-  b.custom[tr("Edit arrow")] = [button](int x, int y, int) {
+  b.custom["Edit arrow"] = [button](int x, int y, int) {
     button(x, y, tr("Edit arrow"), general_arrow_param_cb);
     return 0;
   };
-  b.custom[tr("Font engine")] = [](int x, int y, int) {
+  b.custom["Font engine"] = [](int x, int y, int) {
     static Fl_Menu_Item engines[] = {{"Native", 0, nullptr, nullptr},
                                      {"StringTexture", 0, nullptr, nullptr},
                                      {"Embedded", 0, nullptr, nullptr},
@@ -1269,17 +1269,17 @@ optionWindow::optionWindow(int deltaFontSize) : gmpdoption(nullptr)
            "General.GraphicsFontEngine", engines, option_cb);
     return 1;
   };
-  b.custom[tr("Graphics font")] = [](int x, int y, int w) {
+  b.custom["Graphics font"] = [](int x, int y, int w) {
     choice(x, y, w, BH, nullptr, "General.GraphicsFont", menu_font_names,
            option_cb);
     return 0;
   };
-  b.custom[tr("Graphics font of titles")] = [](int x, int y, int w) {
+  b.custom["Graphics font of titles"] = [](int x, int y, int w) {
     choice(x, y, w, BH, nullptr, "General.GraphicsFontTitle", menu_font_names,
            option_cb);
     return 0;
   };
-  b.custom[tr("Light sphere")] = [this, L, width](int x, int y, int) {
+  b.custom["Light sphere"] = [this, L, width](int x, int y, int) {
     // the ball beside the two rows of the light, after the longer of their
     // labels
     fl_font(FL_HELVETICA, FL_NORMAL_SIZE);
@@ -1292,17 +1292,17 @@ optionWindow::optionWindow(int deltaFontSize) : gmpdoption(nullptr)
     general.sphere->callback(general_light_sphere_cb);
     return 0;
   };
-  b.custom[tr("General colors")] =
+  b.custom["General colors"] =
     colors("General", GeneralOptions_Color, color_cb);
-  b.custom[tr("Configure gamepad")] = [this](int x, int y, int width) {
+  b.custom["Configure gamepad"] = [this](int x, int y, int width) {
     general.gamepadconfig =
       new Fl_Button(x, y, width - 4 * WB, BH, tr("Configure Gamepad"));
     general.gamepadconfig->callback(general_gmpdcf_cb);
     return 1;
   };
   // Geometry
-  b.custom[tr("Geometry transformation")] = transformation("Geometry", false);
-  b.custom[tr("Geometry colors")] =
+  b.custom["Geometry transformation"] = transformation("Geometry", false);
+  b.custom["Geometry colors"] =
     colors("Geometry", GeometryOptions_Color, color_cb);
   // Mesh
   static Fl_Menu_Item meshElementTypes[] = {
@@ -1317,20 +1317,20 @@ optionWindow::optionWindow(int deltaFontSize) : gmpdoption(nullptr)
     {"Polyhedra", 0, nullptr, nullptr, FL_MENU_TOGGLE},
     {nullptr}};
   for(Fl_Menu_Item *m = meshElementTypes; m->text; m++) m->text = tr(m->text);
-  b.custom[tr("Mesh element types")] =
+  b.custom["Mesh element types"] =
     toggles("Elements",
             "Mesh.Triangles, Mesh.Quadrangles, Mesh.Tetrahedra, "
             "Mesh.Hexahedra, Mesh.Prisms, Mesh.Pyramids, Mesh.Trihedra, "
             "Mesh.Polygons, Mesh.Polyhedra",
             meshElementTypes);
-  b.custom[tr("Mesh colors")] = colors("Mesh", MeshOptions_Color, color_cb);
+  b.custom["Mesh colors"] = colors("Mesh", MeshOptions_Color, color_cb);
   // View
-  b.custom[tr("Range minimum")] = [this](int x, int y, int w) {
+  b.custom["Range minimum"] = [this](int x, int y, int w) {
     view.rangeMin = new Fl_Button(x, y, w, BH, "Min");
     view.rangeMin->callback(view_range_cb, (void *)"range_min");
     return 0;
   };
-  b.custom[tr("Range maximum")] = [this](int x, int y, int w) {
+  b.custom["Range maximum"] = [this](int x, int y, int w) {
     view.rangeMax = new Fl_Button(x, y, w, BH, "Max");
     view.rangeMax->callback(view_range_cb, (void *)"range_max");
     return 0;
@@ -1349,7 +1349,7 @@ optionWindow::optionWindow(int deltaFontSize) : gmpdoption(nullptr)
     {"Polyhedra", 0, nullptr, nullptr, FL_MENU_TOGGLE},
     {nullptr}};
   for(Fl_Menu_Item *m = viewElementTypes; m->text; m++) m->text = tr(m->text);
-  b.custom[tr("View element types")] =
+  b.custom["View element types"] =
     toggles("Elements",
             "View.DrawPoints, View.DrawLines, View.DrawTriangles, "
             "View.DrawQuadrangles, View.DrawTetrahedra, View.DrawHexahedra, "
@@ -1362,10 +1362,10 @@ optionWindow::optionWindow(int deltaFontSize) : gmpdoption(nullptr)
     {"Tensor", 0, nullptr, nullptr, FL_MENU_TOGGLE},
     {nullptr}};
   for(Fl_Menu_Item *m = viewFieldTypes; m->text; m++) m->text = tr(m->text);
-  b.custom[tr("View field types")] =
+  b.custom["View field types"] =
     toggles("Fields", "View.DrawScalars, View.DrawVectors, View.DrawTensors",
             viewFieldTypes);
-  b.custom[tr("Component map")] = [width](int x, int y, int) {
+  b.custom["Component map"] = [width](int x, int y, int) {
     // the 9 fields of the map widen together
     int W = width - 5 * WB - IW, w = W / 9;
     Fl_Group *row = new Fl_Group(x + WB + IW, y, W, BH);
@@ -1376,12 +1376,12 @@ optionWindow::optionWindow(int deltaFontSize) : gmpdoption(nullptr)
     row->end();
     return 0;
   };
-  b.custom[tr("View transformation")] = transformation("View", true);
-  b.custom[tr("Generalized raise view")] = viewChoice(
+  b.custom["View transformation"] = transformation("View", true);
+  b.custom["Generalized raise view"] = viewChoice(
     &view.generalizedRaiseView, tr("Data source"), "View.GeneralizedRaiseView");
-  b.custom[tr("External view")] = viewChoice(
+  b.custom["External view"] = viewChoice(
     &view.externalView, tr("Data source for vector fields"), "View.ExternalView");
-  b.custom[tr("View colors")] = colors("View", ViewOptions_Color, view_color_cb);
+  b.custom["View colors"] = colors("View", ViewOptions_Color, view_color_cb);
   b.custom["Colormap"] = [this](int x, int y, int) {
     // the predefined maps by name, above the map itself
     static std::vector<Fl_Menu_Item> maps;
@@ -1441,7 +1441,7 @@ optionWindow::optionWindow(int deltaFontSize) : gmpdoption(nullptr)
   boundWidget("General.HeavyVisualization")->deactivate();
 #endif
 #if !defined(HAVE_OCC)
-  headings()[tr("Open CASCADE model healing options:")]->deactivate();
+  headings()["Open CASCADE model healing options:"]->deactivate();
   for(const char *o :
       {"Geometry.OCCFixDegenerated", "Geometry.OCCFixSmallEdges",
        "Geometry.OCCFixSmallFaces", "Geometry.OCCFixTolerances",

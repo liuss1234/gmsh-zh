@@ -5,3 +5,10 @@ gmesh2/
 
 # 临时截图
 *.png
+
+# 测试残留
+old_*.exe
+tr_trace.txt
+.ninja_lock
+gmsh-git-build/ninja.log
+gmsh-git-build/ninja.exit
