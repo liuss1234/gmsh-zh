@@ -72,7 +72,7 @@ std::vector<double> choiceItems(Fl_Choice *c, const std::string &option)
   std::vector<Fl_Menu_Item> items;
   std::vector<double> values;
   for(auto &ch : GetOptionChoices(option)) {
-    const std::string &label = *labels.insert(ch.second).first;
+    const std::string &label = *labels.insert(tr(ch.second.c_str())).first;
     items.push_back({label.c_str(), 0, nullptr, nullptr, 0});
     values.push_back(ch.first);
   }
@@ -798,7 +798,7 @@ static void colorButtons(const char *category, StringXColor *table, int x,
 {
   for(int i = 0, j = 0; table[j].str; j++) {
     if(table[j].level & GMSH_DEPRECATED) continue;
-    Fl_Button *b = new Fl_Button(x, y + i++ * BH, w, BH, table[j].str);
+    Fl_Button *b = new Fl_Button(x, y + i++ * BH, w, BH, tr(table[j].str));
     b->align(FL_ALIGN_CENTER | FL_ALIGN_INSIDE | FL_ALIGN_CLIP);
     b->callback(cb, (void *)table[j].function);
     colorBindings()[b] = {category, table[j].str, table[j].function};

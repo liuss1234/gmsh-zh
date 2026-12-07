@@ -243,20 +243,20 @@ void pluginWindow::_createDialogBox(GMSH_Plugin *p)
   int n = std::min(p->getNbOptions(), MAX_PLUGIN_OPTIONS);
   for(int i = 0; i < m; i++) {
     StringXString *sxs = p->getOptionStr(i);
-    d->input[i] = new Fl_Input(0, 0, IW, BH, sxs->str);
+    d->input[i] = new Fl_Input(0, 0, IW, BH, tr(sxs->str));
     d->input[i]->align(FL_ALIGN_RIGHT);
     d->input[i]->value(sxs->def.c_str());
   }
   for(int i = 0; i < std::min(p->getNbOptionsList(), MAX_PLUGIN_OPTIONS); i++) {
     StringXNumbers *sxl = p->getOptionList(i);
-    d->list[i] = new Fl_Input(0, 0, IW, BH, sxl->str);
+    d->list[i] = new Fl_Input(0, 0, IW, BH, tr(sxl->str));
     d->list[i]->align(FL_ALIGN_RIGHT);
     d->list[i]->value(GMSH_Plugin::listToString(sxl->def).c_str());
     d->list[i]->tooltip(tr("Numbers separated by commas"));
   }
   for(int i = 0; i < n; i++) {
     StringXNumber *sxn = p->getOption(i);
-    d->value[i] = new Fl_Value_Input(0, 0, IW, BH, sxn->str);
+    d->value[i] = new Fl_Value_Input(0, 0, IW, BH, tr(sxn->str));
     d->value[i]->align(FL_ALIGN_RIGHT);
     d->value[i]->value(sxn->def);
   }

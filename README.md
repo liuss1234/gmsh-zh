@@ -135,18 +135,19 @@ cmake -S gmsh-git-source -B gmsh-git-build -G Ninja `
   -DCMAKE_BUILD_TYPE=Release `
   -DCMAKE_C_COMPILER='C:/msys64/ucrt64/bin/gcc.exe' `
   -DCMAKE_CXX_COMPILER='C:/msys64/ucrt64/bin/g++.exe' `
-  -DENABLE_OCC=OFF -DENABLE_FLTK=ON
+  -DENABLE_OCC=ON -DENABLE_OCC_CAF=ON -DENABLE_FLTK=ON
 
 cmake --build gmsh-git-build -j 8
 ```
 
 > 链接前请确认没有正在运行的 `gmsh.exe`，否则会因文件被占用而链接失败。
-> 可按需开启 `-DENABLE_OCC=ON` 获得 STEP/IGES 支持（需自行安装 OpenCASCADE）。
+> 启用 OpenCASCADE 需自行安装 OCC（MSYS2 包 `mingw-w64-ucrt-x86_64-opencascade`），
+> 运行所需的 `libTK*.dll` 等依赖已随本仓库的构建目录提供；
+> 若不需要 STEP/IGES 支持，可改为 `-DENABLE_OCC=OFF` 精简体积。
 
 ## 已知问题
 
 - 5.0 仍属开发版，部分新功能可能不稳定，生产环境建议使用官方 4.15 稳定版
-- 未启用 OpenCASCADE，因此不支持 STEP/IGES 等 CAD 格式导入
 - 选项窗口中仍有少量条目保持英文
 
 ## 许可

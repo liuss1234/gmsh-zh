@@ -1183,9 +1183,9 @@ void OptimizeMesh(GModel *m, const std::string &how, bool force, int niter,
   }
 
   if(how == "" || how == "Gmsh" || how == "Optimize")
-    Msg::StatusBar(true, "Optimizing mesh...");
+    Msg::StatusBar(true, tr("Optimizing mesh..."));
   else
-    Msg::StatusBar(true, "Optimizing mesh (%s)...", how.c_str());
+    Msg::StatusBar(true, tr("Optimizing mesh (%s)..."), how.c_str());
   double t1 = Cpu(), w1 = TimeOfDay();
 
   // the methods other than the high-order ones handle first order elements
@@ -1367,7 +1367,7 @@ void OptimizeMesh(GModel *m, const std::string &how, bool force, int niter,
   if(order > 1) MeshHighOrder(m, order);
 
   double t2 = Cpu(), w2 = TimeOfDay();
-  Msg::StatusBar(true, "Done optimizing mesh (Wall %gs, CPU %gs)", w2 - w1,
+  Msg::StatusBar(true, tr("Done optimizing mesh (Wall %gs, CPU %gs)"), w2 - w1,
                  t2 - t1);
 }
 
@@ -2096,7 +2096,7 @@ bool GenerateMesh(GModel *m, int ask, bool nested)
   // correspondences
   FixPeriodicMesh(m);
 
-  Msg::Info("%d nodes %d elements", m->getNumMeshVertices(),
+  Msg::Info(tr("%d nodes %d elements"), m->getNumMeshVertices(),
             m->getNumMeshElements());
 
   GetQualityFast(m, m->getMeshStatus(), CTX::instance()->mesh.minQuality,

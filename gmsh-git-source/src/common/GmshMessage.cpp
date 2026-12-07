@@ -22,6 +22,7 @@
 #include <time.h>
 #include <sys/stat.h>
 #include "GmshMessage.h"
+#include "Translation.h"
 #include "GmshSocket.h"
 #include "GmshGlobal.h"
 #include "GModel.h"
@@ -548,7 +549,7 @@ void Msg::Error(const char *fmt, ...)
 #if defined(HAVE_FLTK)
     if(FlGui::available()){
       std::string tmp = std::string(CTX::instance()->guiDark ? "@B72@." : "@C1@.")
-        + "Error   : " + str;
+        + tr("Error   : ") + str;
       FlGui::addMessage(tmp.c_str());
     }
     if(guiHere()){
@@ -607,7 +608,7 @@ void Msg::Warning(const char *fmt, ...)
 #if defined(HAVE_FLTK)
   if(FlGui::available()){
     std::string tmp = std::string(CTX::instance()->guiDark ? "@B152@." : "@C5@.")
-      + "Warning : " + str;
+      + tr("Warning : ") + str;
     FlGui::addMessage(tmp.c_str());
 #pragma omp critical(MsgWarning)
     if(_firstWarning.empty()) _firstWarning = str;
@@ -664,7 +665,7 @@ void Msg::Info(const char *fmt, ...)
 
 #if defined(HAVE_FLTK)
   if(FlGui::available()){
-    std::string tmp = std::string("Info    : ") + str;
+    std::string tmp = std::string(tr("Info    : ")) + str;
     FlGui::addMessage(tmp.c_str());
   }
   if(guiHere()) FlGui::check(true);
@@ -766,7 +767,7 @@ void Msg::StatusBar(bool log, const char *fmt, ...)
 
 #if defined(HAVE_FLTK)
   if(log && FlGui::available()){
-    std::string tmp = std::string("Info    : ") + str;
+    std::string tmp = std::string(tr("Info    : ")) + str;
     FlGui::addMessage(tmp.c_str());
   }
   if(guiHere()){

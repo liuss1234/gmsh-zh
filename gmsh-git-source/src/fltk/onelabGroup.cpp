@@ -146,8 +146,8 @@ static void onelab_choose_executable_cb(Fl_Widget *w, void *data)
       const char *o = fl_close;
       fl_close = tr("OK");
       fl_message(
-        "This appears to be the first time you are trying to run %s.\n\n"
-        "Please select the path to the executable.",
+        tr("This appears to be the first time you are trying to run %s.\n\n"
+           "Please select the path to the executable."),
         c->getName().c_str());
       fl_close = o;
     }
@@ -815,7 +815,7 @@ void onelabGroup::_rebuildTree()
       if(!row) row = but;
       _treeWidgets.push_back(row);
       onelab::string o(n->label());
-      but->copy_label(o.getShortName().c_str());
+      but->copy_label(tr(o.getShortName().c_str()));
       n->widget(row);
       _tree->end();
     }

@@ -18,3 +18,11 @@ gmsh-git-source/tutorials/*.msh
 # 根目录环境搭建临时文件（日志/镜像配置/测试输出）
 /*.txt
 /*.log
+
+# 构建目录中的临时日志与备份
+gmsh-git-build/*.log
+gmsh-git-build/gmsh.exe.bak
+/diag*.sh
+/run_cmd.sh
+/run_diag.sh
+/verify_gcc.sh

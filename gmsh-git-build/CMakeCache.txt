@@ -15,16 +15,22 @@
 ########################
 
 //Path to a library.
-AVCODEC_LIB:FILEPATH=AVCODEC_LIB-NOTFOUND
+AVCODEC_LIB:FILEPATH=C:/msys64/ucrt64/lib/libavcodec.dll.a
 
 //Path to a library.
-AVFORMAT_LIB:FILEPATH=AVFORMAT_LIB-NOTFOUND
+AVFORMAT_LIB:FILEPATH=C:/msys64/ucrt64/lib/libavformat.dll.a
 
 //Path to a library.
-AVUTIL_LIB:FILEPATH=AVUTIL_LIB-NOTFOUND
+AVUTIL_LIB:FILEPATH=C:/msys64/ucrt64/lib/libavutil.dll.a
 
 //Path to a program.
 BISON:FILEPATH=C:/msys64/usr/bin/bison.exe
+
+//Path to a file.
+CGNS_INC:PATH=CGNS_INC-NOTFOUND
+
+//Path to a library.
+CGNS_LIB:FILEPATH=CGNS_LIB-NOTFOUND
 
 //Path to a program.
 CMAKE_ADDR2LINE:FILEPATH=C:/msys64/ucrt64/bin/addr2line.exe
@@ -436,10 +442,10 @@ ENABLE_NONCONFORMAL_REFINEMENT:BOOL=ON
 ENABLE_NUMPY:BOOL=OFF
 
 //Enable OpenCASCADE CAD kernel
-ENABLE_OCC:BOOL=OFF
+ENABLE_OCC:BOOL=ON
 
 //Enable OpenCASCADE CAF module (for STEP/IGES attributes)
-ENABLE_OCC_CAF:BOOL=OFF
+ENABLE_OCC_CAF:BOOL=ON
 
 //Link OpenCASCADE static instead of dynamic libraries (requires
 // ENABLE_OCC)
@@ -544,7 +550,7 @@ ENABLE_WRAP_PYTHON:BOOL=OFF
 ENABLE_ZIPPER:BOOL=OFF
 
 //Path to a file.
-FFMPEG_INC:PATH=FFMPEG_INC-NOTFOUND
+FFMPEG_INC:PATH=C:/msys64/ucrt64/include
 
 //Path to a program.
 FLEX:FILEPATH=C:/msys64/usr/bin/flex.exe
@@ -574,6 +580,18 @@ FLTK_IMAGES_LIBRARY:UNINITIALIZED=C:/msys64/ucrt64/lib/libfltk_images.dll.a
 FLTK_INCLUDE_DIR:PATH=C:/msys64/ucrt64/include
 
 //Path to a file.
+FREETYPE_INCLUDE_DIR_freetype2:PATH=C:/msys64/ucrt64/include/freetype2
+
+//Path to a file.
+FREETYPE_INCLUDE_DIR_ft2build:PATH=C:/msys64/ucrt64/include/freetype2
+
+//Path to a library.
+FREETYPE_LIBRARY_DEBUG:FILEPATH=FREETYPE_LIBRARY_DEBUG-NOTFOUND
+
+//Path to a library.
+FREETYPE_LIBRARY_RELEASE:FILEPATH=C:/msys64/ucrt64/lib/libfreetype.dll.a
+
+//Path to a file.
 GEOMETRYCENTRAL_INC:PATH=GEOMETRYCENTRAL_INC-NOTFOUND
 
 //Path to a library.
@@ -586,7 +604,7 @@ GETDP_INC:PATH=GETDP_INC-NOTFOUND
 GETDP_LIB:FILEPATH=GETDP_LIB-NOTFOUND
 
 //Path to a library.
-GFORTRAN_STATIC:FILEPATH=GFORTRAN_STATIC-NOTFOUND
+GFORTRAN_STATIC:FILEPATH=C:/msys64/ucrt64/lib/libgfortran.a
 
 //Git command line client
 GIT_EXECUTABLE:FILEPATH=D:/Program Files/Git/cmd/git.exe
@@ -595,22 +613,22 @@ GIT_EXECUTABLE:FILEPATH=D:/Program Files/Git/cmd/git.exe
 GMM_INC:PATH=GMM_INC-NOTFOUND
 
 //External include directories
-GMSH_EXTERNAL_INCLUDE_DIRS:STRING=C:/msys64/ucrt64/include
+GMSH_EXTERNAL_INCLUDE_DIRS:STRING=C:/msys64/ucrt64/include;C:/msys64/ucrt64/include/freetype2;C:/msys64/ucrt64/include/opencascade
 
 //External libraries
-GMSH_EXTERNAL_LIBRARIES:STRING=C:/msys64/ucrt64/lib/libfltk_images.dll.a;C:/msys64/ucrt64/lib/libfltk_gl.dll.a;opengl32;C:/msys64/ucrt64/lib/libfltk.dll.a;wsock32;comctl32;C:/msys64/ucrt64/lib/libgomp.dll.a;C:/msys64/ucrt64/lib/libmingwthrd.a;C:/msys64/ucrt64/lib/libjpeg.dll.a;C:/msys64/ucrt64/lib/libz.dll.a;C:/msys64/ucrt64/lib/libpng.dll.a;C:/msys64/ucrt64/lib/libz.dll.a;winmm;wsock32;ws2_32;psapi;opengl32
+GMSH_EXTERNAL_LIBRARIES:STRING=C:/msys64/ucrt64/lib/libfltk_images.dll.a;C:/msys64/ucrt64/lib/libfltk_gl.dll.a;opengl32;C:/msys64/ucrt64/lib/libfltk.dll.a;wsock32;comctl32;C:/msys64/ucrt64/lib/libgomp.dll.a;C:/msys64/ucrt64/lib/libmingwthrd.a;C:/msys64/ucrt64/lib/libjpeg.dll.a;C:/msys64/ucrt64/lib/libz.dll.a;C:/msys64/ucrt64/lib/libpng.dll.a;C:/msys64/ucrt64/lib/libz.dll.a;C:/msys64/ucrt64/lib/libavformat.dll.a;C:/msys64/ucrt64/lib/libavcodec.dll.a;C:/msys64/ucrt64/lib/libswscale.dll.a;C:/msys64/ucrt64/lib/libavutil.dll.a;C:/msys64/ucrt64/lib/libTKXCAF.dll.a;C:/msys64/ucrt64/lib/libTKLCAF.dll.a;C:/msys64/ucrt64/lib/libTKVCAF.dll.a;C:/msys64/ucrt64/lib/libTKCAF.dll.a;C:/msys64/ucrt64/lib/libTKV3d.dll.a;C:/msys64/ucrt64/lib/libTKService.dll.a;C:/msys64/ucrt64/lib/libTKCDF.dll.a;C:/msys64/ucrt64/lib/libfreetype.dll.a;windowscodecs;ole32;C:/msys64/ucrt64/lib/libTKDESTEP.dll.a;C:/msys64/ucrt64/lib/libTKDEIGES.dll.a;C:/msys64/ucrt64/lib/libTKDE.dll.a;C:/msys64/ucrt64/lib/libTKXSBase.dll.a;C:/msys64/ucrt64/lib/libTKOffset.dll.a;C:/msys64/ucrt64/lib/libTKFeat.dll.a;C:/msys64/ucrt64/lib/libTKFillet.dll.a;C:/msys64/ucrt64/lib/libTKBool.dll.a;C:/msys64/ucrt64/lib/libTKMesh.dll.a;C:/msys64/ucrt64/lib/libTKHLR.dll.a;C:/msys64/ucrt64/lib/libTKBO.dll.a;C:/msys64/ucrt64/lib/libTKPrim.dll.a;C:/msys64/ucrt64/lib/libTKShHealing.dll.a;C:/msys64/ucrt64/lib/libTKTopAlgo.dll.a;C:/msys64/ucrt64/lib/libTKGeomAlgo.dll.a;C:/msys64/ucrt64/lib/libTKBRep.dll.a;C:/msys64/ucrt64/lib/libTKGeomBase.dll.a;C:/msys64/ucrt64/lib/libTKG3d.dll.a;C:/msys64/ucrt64/lib/libTKG2d.dll.a;C:/msys64/ucrt64/lib/libTKMath.dll.a;C:/msys64/ucrt64/lib/libTKernel.dll.a;winmm;wsock32;ws2_32;psapi;opengl32
 
 //HDF5 C Wrapper compiler.  Used only to detect HDF5 compile flags.
-HDF5_C_COMPILER_EXECUTABLE:FILEPATH=HDF5_C_COMPILER_EXECUTABLE-NOTFOUND
+HDF5_C_COMPILER_EXECUTABLE:FILEPATH=C:/msys64/ucrt64/bin/h5cc
 
 //Path to a file.
-HDF5_C_INCLUDE_DIR:PATH=HDF5_C_INCLUDE_DIR-NOTFOUND
+HDF5_C_INCLUDE_DIR:PATH=C:/msys64/ucrt64/include
 
 //HDF5 file differencing tool.
-HDF5_DIFF_EXECUTABLE:FILEPATH=HDF5_DIFF_EXECUTABLE-NOTFOUND
+HDF5_DIFF_EXECUTABLE:FILEPATH=C:/msys64/ucrt64/bin/h5diff.exe
 
 //The directory containing a CMake configuration file for HDF5.
-HDF5_DIR:PATH=HDF5_DIR-NOTFOUND
+HDF5_DIR:PATH=C:/msys64/ucrt64/lib/cmake/hdf5
 
 //HDF5 library compiled with parallel IO support
 HDF5_IS_PARALLEL:BOOL=FALSE
@@ -619,7 +637,7 @@ HDF5_IS_PARALLEL:BOOL=FALSE
 HDF5_hdf5_LIBRARY_DEBUG:FILEPATH=HDF5_hdf5_LIBRARY_DEBUG-NOTFOUND
 
 //Path to a library.
-HDF5_hdf5_LIBRARY_RELEASE:FILEPATH=HDF5_hdf5_LIBRARY_RELEASE-NOTFOUND
+HDF5_hdf5_LIBRARY_RELEASE:FILEPATH=C:/msys64/ucrt64/lib/libhdf5.dll.a
 
 //Path to a file.
 JPEG_INCLUDE_DIR:PATH=C:/msys64/ucrt64/include
@@ -640,6 +658,12 @@ MATHEX_INC:PATH=MATHEX_INC-NOTFOUND
 MATHEX_LIB:FILEPATH=MATHEX_LIB-NOTFOUND
 
 //Path to a file.
+MED_INC:PATH=MED_INC-NOTFOUND
+
+//Path to a library.
+MED_LIB:FILEPATH=MED_LIB-NOTFOUND
+
+//Path to a file.
 MESQUITE_INC:PATH=MESQUITE_INC-NOTFOUND
 
 //Path to a library.
@@ -656,6 +680,9 @@ MMG_INC:PATH=MMG_INC-NOTFOUND
 
 //Path to a library.
 MMG_LIB:FILEPATH=MMG_LIB-NOTFOUND
+
+//Path to a file.
+OCC_INC:PATH=C:/msys64/ucrt64/include/opencascade
 
 //OpenGL library for win32
 OPENGL_gl_LIBRARY:STRING=opengl32
@@ -691,7 +718,7 @@ PNG_LIBRARY_RELEASE:FILEPATH=C:/msys64/ucrt64/lib/libpng.dll.a
 PNG_PNG_INCLUDE_DIR:PATH=C:/msys64/ucrt64/include
 
 //Path to a library.
-SWSCALE_LIB:FILEPATH=SWSCALE_LIB-NOTFOUND
+SWSCALE_LIB:FILEPATH=C:/msys64/ucrt64/lib/libswscale.dll.a
 
 //Path to a program.
 TEXI2PDF:FILEPATH=TEXI2PDF-NOTFOUND
@@ -707,6 +734,9 @@ VOROPP_INC:PATH=VOROPP_INC-NOTFOUND
 
 //Path to a library.
 VOROPP_LIB:FILEPATH=VOROPP_LIB-NOTFOUND
+
+//The directory containing a CMake configuration file for ZLIBNG.
+ZLIBNG_DIR:PATH=C:/msys64/ucrt64/lib/cmake/zlib-ng
 
 //Path to a file.
 ZLIB_INCLUDE_DIR:PATH=C:/msys64/ucrt64/include
@@ -726,6 +756,12 @@ gmsh_IS_TOP_LEVEL:STATIC=ON
 //Value Computed by CMake
 gmsh_SOURCE_DIR:STATIC=C:/Users/25832/Desktop/gmesh2/gmsh-git-source
 
+//The directory containing a CMake configuration file for libaec.
+libaec_DIR:PATH=C:/msys64/ucrt64/lib/cmake/libaec
+
+//The directory containing a CMake configuration file for zlib-ng.
+zlib-ng_DIR:PATH=C:/msys64/ucrt64/lib/cmake/zlib-ng
+
 
 ########################
 # INTERNAL cache entries
@@ -739,6 +775,8 @@ AVFORMAT_LIB-ADVANCED:INTERNAL=1
 AVUTIL_LIB-ADVANCED:INTERNAL=1
 //ADVANCED property for variable: BISON
 BISON-ADVANCED:INTERNAL=1
+//ADVANCED property for variable: CGNS_INC
+CGNS_INC-ADVANCED:INTERNAL=1
 //ADVANCED property for variable: CMAKE_ADDR2LINE
 CMAKE_ADDR2LINE-ADVANCED:INTERNAL=1
 //ADVANCED property for variable: CMAKE_AR
@@ -748,9 +786,9 @@ CMAKE_CACHEFILE_DIR:INTERNAL=c:/Users/25832/Desktop/gmesh2/gmsh-git-build
 //Major version of cmake used to create the current loaded cache
 CMAKE_CACHE_MAJOR_VERSION:INTERNAL=4
 //Minor version of cmake used to create the current loaded cache
-CMAKE_CACHE_MINOR_VERSION:INTERNAL=4
+CMAKE_CACHE_MINOR_VERSION:INTERNAL=5
 //Patch version of cmake used to create the current loaded cache
-CMAKE_CACHE_PATCH_VERSION:INTERNAL=3
+CMAKE_CACHE_PATCH_VERSION:INTERNAL=1
 //Path to CMake executable.
 CMAKE_COMMAND:INTERNAL=C:/msys64/ucrt64/bin/cmake.exe
 //Path to cpack program executable.
@@ -795,7 +833,7 @@ CMAKE_C_FLAGS_RELWITHDEBINFO-ADVANCED:INTERNAL=1
 CMAKE_C_STANDARD_LIBRARIES-ADVANCED:INTERNAL=1
 //Set initial state for CMake diagnostics; used to persist state
 // set by command-line options across invocations.
-CMAKE_DIAGNOSTIC_INIT:INTERNAL=CMD_AUTHOR=WARN;CMD_DEPRECATED=WARN;CMD_EXPERIMENTAL=WARN;CMD_INSTALL_ABSOLUTE_DESTINATION=IGNORE;CMD_POLICY=WARN;CMD_UNINITIALIZED=IGNORE;CMD_UNUSED_CLI=WARN
+CMAKE_DIAGNOSTIC_INIT:INTERNAL=CMD_AUTHOR=WARN;CMD_DEPRECATED=WARN;CMD_EXPERIMENTAL=WARN;CMD_STRICT=IGNORE;CMD_INSTALL_ABSOLUTE_DESTINATION=IGNORE;CMD_NON_TARGET_DIRECTIVE=IGNORE;CMD_POLICY=WARN;CMD_UNINITIALIZED=IGNORE;CMD_UNUSED_CLI=WARN
 //ADVANCED property for variable: CMAKE_DLLTOOL
 CMAKE_DLLTOOL-ADVANCED:INTERNAL=1
 //Deprecated.  Use -W[no-]error=deprecated instead.
@@ -826,6 +864,12 @@ CMAKE_GENERATOR_INSTANCE:INTERNAL=
 CMAKE_GENERATOR_PLATFORM:INTERNAL=
 //Name of generator toolset.
 CMAKE_GENERATOR_TOOLSET:INTERNAL=
+//Test CMAKE_HAVE_LIBC_PTHREAD
+CMAKE_HAVE_LIBC_PTHREAD:INTERNAL=
+//Have library pthreads
+CMAKE_HAVE_PTHREADS_CREATE:INTERNAL=
+//Have library pthread
+CMAKE_HAVE_PTHREAD_CREATE:INTERNAL=
 //Source directory with the top level CMakeLists.txt file for this
 // project
 CMAKE_HOME_DIRECTORY:INTERNAL=C:/Users/25832/Desktop/gmesh2/gmsh-git-source
@@ -932,6 +976,8 @@ CMAKE_STATIC_LINKER_FLAGS_RELEASE-ADVANCED:INTERNAL=1
 CMAKE_STATIC_LINKER_FLAGS_RELWITHDEBINFO-ADVANCED:INTERNAL=1
 //ADVANCED property for variable: CMAKE_STRIP
 CMAKE_STRIP-ADVANCED:INTERNAL=1
+//Opaque identifier for the current system environment
+CMAKE_SYSTEM_ENVIRONMENT_ID:INTERNAL=
 //ADVANCED property for variable: CMAKE_TAPI
 CMAKE_TAPI-ADVANCED:INTERNAL=1
 //ADVANCED property for variable: CMAKE_VERBOSE_MAKEFILE
@@ -946,8 +992,12 @@ DLFCN_H:INTERNAL=
 FFMPEG_INC-ADVANCED:INTERNAL=1
 //Details about finding FLTK
 FIND_PACKAGE_MESSAGE_DETAILS_FLTK:INTERNAL=[C:/msys64/ucrt64/lib/libfltk_images.dll.a;C:/msys64/ucrt64/lib/libfltk_gl.dll.a;opengl32;C:/msys64/ucrt64/lib/libfltk.dll.a][C:/msys64/ucrt64/include][v()]
+//Details about finding Freetype
+FIND_PACKAGE_MESSAGE_DETAILS_Freetype:INTERNAL=[C:/msys64/ucrt64/lib/libfreetype.dll.a][C:/msys64/ucrt64/include/freetype2][v2.15.0()]
 //Details about finding Git
 FIND_PACKAGE_MESSAGE_DETAILS_Git:INTERNAL=[D:/Program Files/Git/cmd/git.exe][v2.52.0.windows.1()]
+//Details about finding HDF5
+FIND_PACKAGE_MESSAGE_DETAILS_HDF5:INTERNAL=[C:/msys64/ucrt64/lib/libhdf5.dll.a][C:/msys64/ucrt64/include][ ][v2.3.0()]
 //Details about finding JPEG
 FIND_PACKAGE_MESSAGE_DETAILS_JPEG:INTERNAL=[C:/msys64/ucrt64/lib/libjpeg.dll.a][C:/msys64/ucrt64/include][v80()]
 //Details about finding OpenGL
@@ -959,9 +1009,9 @@ FIND_PACKAGE_MESSAGE_DETAILS_OpenMP_C:INTERNAL=[-fopenmp][C:/msys64/ucrt64/lib/l
 //Details about finding OpenMP_CXX
 FIND_PACKAGE_MESSAGE_DETAILS_OpenMP_CXX:INTERNAL=[-fopenmp][C:/msys64/ucrt64/lib/libgomp.dll.a][C:/msys64/ucrt64/lib/libmingwthrd.a][v5.2()]
 //Details about finding PNG
-FIND_PACKAGE_MESSAGE_DETAILS_PNG:INTERNAL=[C:/msys64/ucrt64/lib/libpng.dll.a][C:/msys64/ucrt64/include][v1.6.58()]
+FIND_PACKAGE_MESSAGE_DETAILS_PNG:INTERNAL=[C:/msys64/ucrt64/lib/libpng.dll.a][C:/msys64/ucrt64/include][v1.6.59()]
 //Details about finding ZLIB
-FIND_PACKAGE_MESSAGE_DETAILS_ZLIB:INTERNAL=[C:/msys64/ucrt64/lib/libz.dll.a][C:/msys64/ucrt64/include][ ][v1.3.2()]
+FIND_PACKAGE_MESSAGE_DETAILS_ZLIB:INTERNAL=[C:/msys64/ucrt64/lib/libz.dll.a][C:/msys64/ucrt64/include][ ][v1.4()]
 //ADVANCED property for variable: FLEX
 FLEX-ADVANCED:INTERNAL=1
 //Test FLTK_14
@@ -972,6 +1022,14 @@ FLTK_CONFIG_SCRIPT-ADVANCED:INTERNAL=1
 FLTK_FORMS_LIBRARY_DEBUG-ADVANCED:INTERNAL=1
 //ADVANCED property for variable: FLTK_FORMS_LIBRARY_RELEASE
 FLTK_FORMS_LIBRARY_RELEASE-ADVANCED:INTERNAL=1
+//ADVANCED property for variable: FREETYPE_INCLUDE_DIR_freetype2
+FREETYPE_INCLUDE_DIR_freetype2-ADVANCED:INTERNAL=1
+//ADVANCED property for variable: FREETYPE_INCLUDE_DIR_ft2build
+FREETYPE_INCLUDE_DIR_ft2build-ADVANCED:INTERNAL=1
+//ADVANCED property for variable: FREETYPE_LIBRARY_DEBUG
+FREETYPE_LIBRARY_DEBUG-ADVANCED:INTERNAL=1
+//ADVANCED property for variable: FREETYPE_LIBRARY_RELEASE
+FREETYPE_LIBRARY_RELEASE-ADVANCED:INTERNAL=1
 //ADVANCED property for variable: GIT_EXECUTABLE
 GIT_EXECUTABLE-ADVANCED:INTERNAL=1
 //ADVANCED property for variable: GMM_INC
@@ -1016,6 +1074,8 @@ JPEG_LIBRARY_DEBUG-ADVANCED:INTERNAL=1
 JPEG_LIBRARY_RELEASE-ADVANCED:INTERNAL=1
 //ADVANCED property for variable: MAKEINFO
 MAKEINFO-ADVANCED:INTERNAL=1
+//ADVANCED property for variable: MED_LIB
+MED_LIB-ADVANCED:INTERNAL=1
 //ADVANCED property for variable: MMG_INC
 MMG_INC-ADVANCED:INTERNAL=1
 //ADVANCED property for variable: MMG_LIB
@@ -1024,6 +1084,8 @@ MMG_LIB-ADVANCED:INTERNAL=1
 NOOPT:INTERNAL=1
 //Test NOWARN
 NOWARN:INTERNAL=1
+//ADVANCED property for variable: OCC_INC
+OCC_INC-ADVANCED:INTERNAL=1
 //ADVANCED property for variable: OPENGL_gl_LIBRARY
 OPENGL_gl_LIBRARY-ADVANCED:INTERNAL=1
 //ADVANCED property for variable: OPENGL_glu_LIBRARY
@@ -1066,6 +1128,8 @@ SOCKLEN_T_SIZE:INTERNAL=
 SWSCALE_LIB-ADVANCED:INTERNAL=1
 //ADVANCED property for variable: TEXI2PDF
 TEXI2PDF-ADVANCED:INTERNAL=1
+//Result of TRY_COMPILE
+THREADS_HAVE_PTHREAD_ARG:INTERNAL=FALSE
 //Test WALL
 WALL:INTERNAL=1
 //Test WATTR
@@ -1080,6 +1144,8 @@ WFORMAT:INTERNAL=1
 WIND:INTERNAL=1
 //Test WUNUSED
 WUNUSED:INTERNAL=1
+//ADVANCED property for variable: ZLIBNG_DIR
+ZLIBNG_DIR-ADVANCED:INTERNAL=1
 //ADVANCED property for variable: ZLIB_INCLUDE_DIR
 ZLIB_INCLUDE_DIR-ADVANCED:INTERNAL=1
 //ADVANCED property for variable: ZLIB_LIBRARY_DEBUG
@@ -1088,4 +1154,6 @@ ZLIB_LIBRARY_DEBUG-ADVANCED:INTERNAL=1
 ZLIB_LIBRARY_RELEASE-ADVANCED:INTERNAL=1
 //CMAKE_INSTALL_PREFIX during last run
 _GNUInstallDirs_LAST_CMAKE_INSTALL_PREFIX:INTERNAL=C:/Program Files (x86)/gmsh
+//ADVANCED property for variable: libaec_DIR
+libaec_DIR-ADVANCED:INTERNAL=1
 

@@ -17,7 +17,7 @@
 #define HAVE_DOMHEX
 #define HAVE_DUAL_MESH
 #define HAVE_EIGEN
-/* #undef HAVE_FFMPEG */
+#define HAVE_FFMPEG
 #define HAVE_FLTK
 /* #undef HAVE_GEOMETRYCENTRAL */
 #define HAVE_GMM
@@ -46,8 +46,8 @@
 /* #undef HAVE_NUMPY */
 #define HAVE_NO_SOCKLEN_T
 /* #undef HAVE_NO_VSNPRINTF */
-/* #undef HAVE_OCC */
-/* #undef HAVE_OCC_CAF */
+#define HAVE_OCC
+#define HAVE_OCC_CAF
 #define HAVE_OCTREE_SIZE_FIELD
 #define HAVE_ONELAB
 /* #undef HAVE_ONELAB2 */
@@ -76,7 +76,7 @@
 #define HAVE_VOROPP
 /* #undef HAVE_ZIPPER */
 
-#define GMSH_CONFIG_OPTIONS " 64Bit Bamg Blossom BoundaryLayers DiscreteCAD DomHex DualMesh Eigen[contrib] Fltk Gmm[contrib] HierarchicalBasis Hxt Jpeg MathEx[contrib] Mesh Metis[contrib] Mpeg Netgen Nii2mesh NoSocklenT NonConformalRefinement ONELAB OctreeSizeField OpenGL OpenMP OptHom Parser Plugins Png Post QuadMeshingTools QuadTri Solver TetGen/BR TinyXML2[contrib] Voro++[contrib] Zlib tinyobjloader"
+#define GMSH_CONFIG_OPTIONS " 64Bit Bamg Blossom BoundaryLayers DiscreteCAD DomHex DualMesh Eigen[contrib] FFmpeg Fltk Gmm[contrib] HierarchicalBasis Hxt Jpeg MathEx[contrib] Mesh Metis[contrib] Mpeg Netgen Nii2mesh NoSocklenT NonConformalRefinement ONELAB OctreeSizeField OpenCASCADE OpenCASCADE-CAF OpenGL OpenMP OptHom Parser Plugins Png Post QuadMeshingTools QuadTri Solver TetGen/BR TinyXML2[contrib] Voro++[contrib] Zlib tinyobjloader"
 
 
 

@@ -19,6 +19,7 @@
 #include "MPrism.h"
 #include "MPyramid.h"
 #include "GmshMessage.h"
+#include "Translation.h"
 #include "OS.h"
 #include "meshGFaceOptimize.h"
 #include "Generator.h"
@@ -505,7 +506,7 @@ static bool freeTransfinite(GEdge *ge)
 void RefineMesh(GModel *m, bool linear, bool splitIntoQuads,
                 bool splitIntoHexas, bool keepFreeTransfinite)
 {
-  Msg::StatusBar(true, "Refining mesh...");
+  Msg::StatusBar(true, tr("Refining mesh..."));
   double t1 = Cpu(), w1 = TimeOfDay();
 
   // reset all elements to order 1 (if the mesh was already complete second
@@ -571,7 +572,7 @@ void RefineMesh(GModel *m, bool linear, bool splitIntoQuads,
   m->setAllVolumesPositive();
 
   double t2 = Cpu(), w2 = TimeOfDay();
-  Msg::StatusBar(true, "Done refining mesh (Wall %gs, CPU %gs)", w2 - w1,
+  Msg::StatusBar(true, tr("Done refining mesh (Wall %gs, CPU %gs)"), w2 - w1,
                  t2 - t1);
 }
 

@@ -449,6 +449,7 @@ static const std::map<std::string, std::string> zh = {
   {"Solver name:", "求解器名称："},
   {"Choose location of ", "选择 "},
   {" executable", " 的可执行文件位置"},
+  {"This appears to be the first time you are trying to run %s.\n\nPlease select the path to the executable.", "这似乎是你第一次尝试运行 %s。\n\n请选择可执行文件的路径。"},
   {"Toggle visibility of child views", "切换子视图可见性"},
   {"Toggle highlight of physical group", "切换物理组高亮"},
   {"Continue", "继续"},
@@ -888,7 +889,7 @@ static const std::map<std::string, std::string> zh = {
   {"Proximity and brightness", "邻近度与亮度"},
   {"Material shininess and exponent", "材质光泽度与指数"},
   {"Shading mode", "着色模式"},
-  {"Studio samples, spread, floor offset", "Studio 采样数、扩散、地面偏移"},
+  {"Studio samples, spread, floor offset", "工作室采样数、扩散、地面偏移"},
   {"Background gradient", "背景渐变"},
   {"Enable camera", "启用相机"},
   {"Enable stereo rendering", "启用立体渲染"},
@@ -1271,6 +1272,122 @@ static const std::map<std::string, std::string> zh = {
   {"Done meshing 2D (Wall %gs, CPU %gs)", "二维网格划分完成（实际耗时 %gs，CPU %gs）"},
   {"Done meshing 3D (Wall %gs, CPU %gs)", "三维网格划分完成（实际耗时 %gs，CPU %gs）"},
   {"Done meshing order %d (Wall %gs, CPU %gs)", "网格划分至 %d 阶完成（实际耗时 %gs，CPU %gs）"},
+  {"Info    : ", "信息    : "},
+  {"Warning : ", "警告    : "},
+  {"Error   : ", "错误    : "},
+  {"Classic", "经典"},
+  {"Light", "浅色"},
+  {"Dark", "深色"},
+  {"System", "跟随系统"},
+  {"Studio (X floor)", "工作室（X 地面）"},
+  {"Studio (Y floor)", "工作室（Y 地面）"},
+  {"Studio (Z floor)", "工作室（Z 地面）"},
+  {"Vertical", "垂直"},
+  {"Horizontal", "水平"},
+  {"Radial", "径向"},
+  {"Time steps", "时间步"},
+  {"Views", "视图"},
+  {"Print parameter values", "打印参数值"},
+  {"Apply next changes to selected views", "将后续更改应用到所选视图"},
+  {"Force same options for selected views", "强制所选视图使用相同选项"},
+  {"Background", "背景"},
+  {"BackgroundGradient", "背景渐变"},
+  {"Foreground", "前景"},
+  {"SmallAxes", "小坐标轴"},
+  {"AmbientLight", "环境光"},
+  {"DiffuseLight", "漫反射光"},
+  {"SpecularLight", "镜面反射光"},
+  {"JacobianDeterminant", "雅可比行列式"},
+  {"IGEMeasure", "IGE 质量度量"},
+  {"ICNMeasure", "ICN 质量度量"},
+  {"HidingThreshold", "隐藏阈值"},
+  {"ThresholdGreater", "隐藏大于阈值的单元"},
+  {"CreateView", "创建视图"},
+  {"Recompute", "重新计算"},
+  {"DimensionOfElements", "单元维度"},
+  {"Plugin(AnalyseMeshQuality) analyses the quality of the elements "
+   "of a given dimension in the current model. Depending on the input "
+   "parameters it computes the minimum of the Jacobian determinant (J), "
+   "the IGE quality measure (Inverse Gradient Error) and/or the ICN "
+   "quality measure (Condition Number). Statistics are printed and, "
+   "if requested, a model-based post-processing view is created for each "
+   "quality measure. The plugin can optionally hide elements by "
+   "comparing the measure to a prescribed threshold.\n"
+   "\n"
+   "J is faster to compute but gives information only on element "
+   "validity while the other measures also give information on element "
+   "quality. The IGE measure is related to the error on the gradient of "
+   "the finite element solution. It is the scaled Jacobian for quads and "
+   "hexes and a new measure for triangles and tetrahedra. "
+   "The ICN measure is related to the condition number of the stiffness "
+   "matrix. (See the article \"Efficient computation of the minimum of "
+   "shape quality measures on curvilinear finite elements\" for "
+   "details.)\n"
+   "\n"
+   "Parameters:\n"
+   "\n"
+   "- `JacobianDeterminant': compute J?\n"
+   "\n"
+   "- `IGEMeasure': compute IGE?\n"
+   "\n"
+   "- `ICNMeasure': compute ICN?\n"
+   "\n"
+   "- `HidingThreshold': hide all elements for which min(mu) is "
+   "strictly greater than (if `ThresholdGreater' == 1) or less than "
+   "(if `ThresholdGreater' == 0) the threshold, where mu is ICN if "
+   "`ICNMeasure' == 1, IGE if `IGEMeasure' == 1 or min(J)/max(J) if "
+   "`JacobianDeterminant' == 1.\n"
+   "\n"
+   "- `CreateView': create a model-based view of min(J)/max(J), "
+   "min(IGE) and/or min(ICN)?\n"
+   "\n"
+   "- `Recompute': force recomputation (set to 1 if the mesh has "
+   "changed).\n"
+   "\n"
+   "- `DimensionOfElements': analyse elements of the given dimension if "
+   "equal to 1, 2 or 3; analyse 2D and 3D elements if equal to 4; "
+   "or analyse elements of the highest dimension if equal to -1.",
+   "Plugin(AnalyseMeshQuality) 用于分析当前模型中指定维度单元的质量。"
+   "根据输入参数，它计算雅可比行列式的最小值 (J)、IGE 质量度量"
+   "（逆梯度误差）和/或 ICN 质量度量（条件数）。程序会输出统计信息；"
+   "如果请求，还会为每种质量度量创建基于模型的后处理视图。"
+   "插件也可以通过将度量值与指定阈值比较来隐藏单元。\n"
+   "\n"
+   "J 的计算速度较快，但只能反映单元是否有效；其他度量还能反映单元质量。"
+   "IGE 度量与有限元解梯度的误差有关。对于四边形和六面体，"
+   "它是缩放雅可比；对于三角形和四面体，它是一种新的度量。"
+   "ICN 度量与刚度矩阵的条件数有关。"
+   "（详见论文《曲边有限元形状质量度量最小值的高效计算》。）\n"
+   "\n"
+   "参数：\n"
+   "\n"
+   "- `JacobianDeterminant`：是否计算 J？\n"
+   "\n"
+   "- `IGEMeasure`：是否计算 IGE？\n"
+   "\n"
+   "- `ICNMeasure`：是否计算 ICN？\n"
+   "\n"
+   "- `HidingThreshold`：隐藏最小度量值 min(mu) 严格大于"
+   "（当 `ThresholdGreater` == 1）或小于（当 `ThresholdGreater` == 0）"
+   "阈值的所有单元。其中，若 `ICNMeasure` == 1，mu 为 ICN；"
+   "若 `IGEMeasure` == 1，mu 为 IGE；若 `JacobianDeterminant` == 1，"
+   "mu 为 min(J)/max(J)。\n"
+   "\n"
+   "- `CreateView`：是否创建基于模型的 min(J)/max(J)、"
+   "min(IGE) 和/或 min(ICN) 视图？\n"
+   "\n"
+   "- `Recompute`：强制重新计算（网格已更改时设为 1）。\n"
+   "\n"
+   "- `DimensionOfElements`：设为 1、2 或 3 时分析指定维度的单元；"
+   "设为 4 时分析二维和三维单元；设为 -1 时分析最高维度的单元。"},
+  {"Optimizing mesh...", "正在优化网格..."},
+  {"Optimizing mesh (%s)...", "正在优化网格（%s）..."},
+  {"Done optimizing mesh (Wall %gs, CPU %gs)", "网格优化完成（实际耗时 %gs，CPU %gs）"},
+  {"Refining mesh...", "正在细化网格..."},
+  {"Done refining mesh (Wall %gs, CPU %gs)", "网格细化完成（实际耗时 %gs，CPU %gs）"},
+  {"Meshing order %d (curvilinear on)...", "正在生成 %d 阶网格（启用曲边）..."},
+  {"Meshing order %d (curvilinear off)...", "正在生成 %d 阶网格（禁用曲边）..."},
+  {"%d nodes %d elements", "%d 个节点，%d 个单元"},
   {"Path", "路径"},
   {"New...", "新建..."},
   {"Open...", "打开..."},
@@ -1321,6 +1438,8 @@ static const std::map<std::string, std::string> zh = {
   {"remove", "移除"},
   {"File '%s' already exists.\n\nDo you want to replace it?", "文件“%s”已存在。\n\n是否替换？"},
   {"Mesh name", "网格名称"},
+  {"Input files", "输入文件"},
+  {"Output files", "输出文件"},
   {"Select All", "全选"},
   {"Select None", "全不选"},
   {"Choose File...", "选择文件..."},

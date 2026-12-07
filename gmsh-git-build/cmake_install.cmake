@@ -71,6 +71,7 @@ if(CMAKE_INSTALL_COMPONENT STREQUAL "Unspecified" OR NOT CMAKE_INSTALL_COMPONENT
   file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/doc/gmsh/tutorials" TYPE FILE FILES
     "C:/Users/25832/Desktop/gmesh2/gmsh-git-source/tutorials/README.txt"
     "C:/Users/25832/Desktop/gmesh2/gmsh-git-source/tutorials/t1.geo"
+    "C:/Users/25832/Desktop/gmesh2/gmsh-git-source/tutorials/t1.msh"
     "C:/Users/25832/Desktop/gmesh2/gmsh-git-source/tutorials/t10.geo"
     "C:/Users/25832/Desktop/gmesh2/gmsh-git-source/tutorials/t11.geo"
     "C:/Users/25832/Desktop/gmesh2/gmsh-git-source/tutorials/t12.geo"

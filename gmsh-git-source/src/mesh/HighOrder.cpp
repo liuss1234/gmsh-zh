@@ -1856,8 +1856,10 @@ void SetOrderN(GModel *m, int order, bool linear, bool incomplete,
   int nPts = order - 1;
 
   char msg[256];
-  sprintf(msg, "Meshing order %d (curvilinear %s)...", order,
-          linear ? "off" : "on");
+  sprintf(msg,
+          linear ? tr("Meshing order %d (curvilinear off)...") :
+                   tr("Meshing order %d (curvilinear on)..."),
+          order);
 
   Msg::StatusBar(true, msg);
 
